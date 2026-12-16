@@ -1,0 +1,21 @@
+# BioTour unificado (Portal Público y Gestión + módulo de Reservas)
+# Instalar con:  pip install -r requirements.txt
+Django==5.2.20                       # Framework web (requiere MariaDB 10.5 o superior; se usa 10.11)
+mysqlclient==2.2.7                   # Conexión de Django con MariaDB / MySQL
+argon2-cffi==25.1.0                  # Contraseñas con Argon2
+python-dotenv==1.2.4                 # Lee la configuración privada del archivo .env
+djangorestframework==3.16.1          # API REST (portal y Reservas)
+djangorestframework-simplejwt==5.5.1 # Inicio de sesión con JWT de la aplicación de Reservas
+django-filter==25.1                  # Filtros del catálogo de Reservas
+drf-spectacular==0.28.0              # Documentación de la API (/api/docs/)
+django-cors-headers==4.7.0           # CORS solo si el frontend se publica en otro dominio
+django-environ==0.12.0               # Lectura de variables del módulo de Reservas
+cryptography==45.0.7                 # Cifrado de datos bancarios (FERNET_KEY)
+icalendar==6.3.1                     # Calendario .ics para Google Calendar
+django-storages==1.14.6              # Archivos en la nube: Backblaze B2 (compatible con S3)
+boto3==1.40.0                        # Cliente S3 que usa django-storages
+mercadopago==2.3.0                   # Pago de membresías con Mercado Pago (modo prueba)
+Pillow==11.3.0                       # Procesamiento de imágenes
+openpyxl==3.1.5                      # Exportación a Excel del panel de membresías
+whitenoise==6.8.2                    # Archivos estáticos en producción
+waitress==3.0.2                      # Servidor de producción para Windows

@@ -1,0 +1,6 @@
+# Herramientas para pruebas (opcionales):  pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==8.4.1
+pytest-django==4.11.1
+pytest-cov==6.2.1
+flake8==7.3.0

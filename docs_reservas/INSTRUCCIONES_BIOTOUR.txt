@@ -1,0 +1,1460 @@
+================================================================================
+INSTRUCCIONES DE CONSTRUCCIÓN – PLATAFORMA WEB BIOTOUR
+Documento de planificación (sin código). Guía paso a paso para construir la solución.
+Proyecto Integrado – Analista Programador – INACAP
+Equipo: Francisco Grandon, Juan Carlos Morales, Paulina Campos, Joaquin Villagrán
+Profesor: Jonathan Garrido
+Versión 2 – 08-12-2026
+================================================================================
+
+FUENTES
+  - eval/: Informe 1 (diagnóstico), Informe de la Evaluación 2 (planificación),
+    presentación de la Evaluación 1, rúbrica, modelo entidad-relación y mockups de
+    Figma.
+  - biotourinformacion.rtfd: información enviada por Catalina Carrasco, Directora
+    Ejecutiva de BioTour (planes, políticas de cancelación, notificación por baja
+    calificación, moderación de comentarios, reseñas de Google, sincronización con
+    Google Calendar, sistema de calificación, aviso al prestador, modalidades y
+    servicios adicionales, logo).
+  - BioTour_Terminos_y_Condiciones_Viajeros.pdf (v1.0, borrador para revisión
+    jurídica).
+  - BioTour_Terminos_y_Condiciones_Prestadores.pdf (v1.0, borrador para revisión
+    jurídica).
+
+CAMBIOS DE LA VERSIÓN 2 (respecto de la versión 1)
+  - El "servicio" se reemplaza por EMPRENDIMIENTO (una única ficha comercial) con
+    MODALIDADES (cada una con precio, capacidad, fotos y calendario propios) y
+    SERVICIOS ADICIONALES (tinaja, desayuno, traslado, etc.).
+  - Política de cancelación (flexible, moderada o estricta) elegida por el
+    emprendedor, visible antes de reservar y guardada en cada reserva.
+  - Ubicación exacta, contacto directo y datos bancarios del prestador solo se
+    muestran al viajero cuando su reserva está ACEPTADA (T&C viajeros, punto 5).
+  - Cancelación de reservas aceptadas (por el viajero o por el prestador) con
+    cálculo informativo del porcentaje de devolución.
+  - Sistema de calificaciones verificadas (1 a 5 estrellas + 5 criterios + texto),
+    moderado por BioTour antes de publicarse, con respuesta del prestador.
+  - Estados de permanencia del prestador y aviso al administrador cuando baja de
+    3,0 estrellas con al menos 5 evaluaciones.
+  - Planes de suscripción (registro administrativo, sin pagos en línea).
+  - Sincronización del calendario con Google Calendar (requisito "sumamente
+    importante" para los emprendedores).
+  - Reseñas de Google como extra opcional.
+  - Aceptación de términos y condiciones (viajeros y prestadores) y aviso
+    "Compromiso con la calidad".
+  - Nuevas historias de usuario y requisitos propuestos (sección 18).
+  - Prioridades MoSCoW para no poner en riesgo el núcleo (sección 2.4).
+
+
+--------------------------------------------------------------------------------
+0. CÓMO USAR ESTE DOCUMENTO (REGLAS PARA QUIEN CONSTRUYE)
+--------------------------------------------------------------------------------
+
+0.1  Este archivo es la fuente de verdad para construir BioTour. Las fases de la
+     sección 15 se ejecutan en orden y solo se pasa a la siguiente cuando se cumple
+     su "criterio de terminado" (CT).
+0.2  Prioridad: (1) panel del viajero, (2) panel del emprendedor, (3) inicio de
+     sesión / registro, (4) panel de administrador. Dentro de cada uno se respeta la
+     prioridad MoSCoW de la sección 2.4: primero todo lo "DEBE", después "DEBERÍA",
+     y "PODRÍA" solo si sobra tiempo.
+0.3  No se agregan funciones de la lista "fuera del alcance" (sección 2.5).
+0.4  Todo texto visible se escribe en español de Chile. El código (modelos,
+     variables, endpoints) en español sin tildes ni "ñ" ("cabana", "fecha_inicio").
+0.5  Cada funcionalidad se trabaja como "rebanada vertical" (backend + frontend +
+     pruebas), vinculada a su código de cronograma, HU y RF/RNF.
+0.6  Las "DECISIONES POR DEFECTO" (sección 16) se aplican tal como están, pero
+     deben confirmarse con BioTour. Si cambian, se actualiza este documento antes que
+     el código.
+0.7  Los términos y condiciones son un BORRADOR para revisión jurídica: el sistema
+     debe guardar qué versión aceptó cada usuario, para poder pedir una nueva
+     aceptación cuando cambien.
+0.8  Nunca se suben al repositorio claves, contraseñas, tokens de Google ni .env.
+
+
+--------------------------------------------------------------------------------
+1. CONTEXTO Y OBJETIVO
+--------------------------------------------------------------------------------
+
+1.1  Contexto
+     BioTour difunde lugares turísticos de la Región del Biobío (Instagram, TikTok y
+     un catálogo en Canva) e intermedia reservas entre viajeros y pequeños
+     emprendedores (cabañas, camping, hospedajes y experiencias como canopy o
+     cabalgatas). Hoy todo se coordina por WhatsApp y en temporada alta se pierden
+     reservas.
+
+1.2  Modelo de negocio (información de BioTour)
+     - BioTour cobra a los prestadores una suscripción mensual fija; NO cobra
+       comisiones por reserva.
+     - Los pagos de las reservas se hacen por transferencia bancaria directa entre
+       viajero y prestador. BioTour no recibe ni administra dinero de reservas.
+     - Planes de ejemplo (valores referenciales, sujetos a costos de la
+       plataforma):
+         Plan 1 "Presencia Digital"  $24.990 mensual: perfil completo, gestión de
+           reservas y calendario, visibilidad, 0 % de comisión.
+         Plan 2 "Impulso BioTour"    $119.990 mensual: todo el Plan 1 + 1 video
+           mensual difundido en las redes de BioTour + mayor alcance.
+         Plan 3 "BioTour a tu Medida" precio a convenir: estrategia personalizada,
+           más producción audiovisual, campañas, acompañamiento.
+
+1.3  Problema central
+     El proceso de pedir información, coordinar y reservar no está automatizado. El
+     viajero no tiene autonomía para ver precios, disponibilidad y condiciones, y el
+     emprendedor no puede mantener actualizados su calendario y sus precios.
+
+1.4  Objetivo general
+     Construir una plataforma web adaptable (celular, tablet y computador) donde:
+       - el VIAJERO busca emprendimientos con filtros, compara modalidades, revisa
+         precios, adicionales, condiciones, política de cancelación y
+         calificaciones, envía una solicitud de reserva, consulta su estado,
+         cancela si lo necesita y evalúa su experiencia;
+       - el EMPRENDEDOR administra su ficha, sus modalidades y adicionales, su
+         calendario (sincronizado con Google Calendar), acepta o rechaza
+         solicitudes y responde a las evaluaciones;
+       - el ADMINISTRADOR de BioTour gestiona cuentas, aprueba cambios de
+         información pública, modera evaluaciones, controla la permanencia por
+         calificación y registra los planes de suscripción.
+
+1.5  Objetivos específicos (medibles)
+     - Flujo completo búsqueda → solicitud → aceptación/rechazo → estado visible →
+       evaluación (HU-01 a HU-06 y HU-10).
+     - Cero reservas aceptadas solapadas en una misma modalidad (RNF-04).
+     - Búsquedas en 3 s o menos en el 95 % de los casos con 50 usuarios
+       concurrentes (RNF-05).
+     - Al menos 4 de 5 usuarios de prueba buscan y envían una solicitud sin ayuda
+       (RNF-06).
+     - Correcta visualización en 360, 768 y 1366 px (RNF-07).
+     - Una reserva aceptada aparece en el Google Calendar del emprendedor.
+
+
+--------------------------------------------------------------------------------
+2. ALCANCE
+--------------------------------------------------------------------------------
+
+2.1  Lo que construye nuestro grupo (prioridad principal)
+     A. Autenticación y acceso: registro de viajeros (mayor de 18, aceptación de
+        T&C), inicio y cierre de sesión de todos los roles, redirección por rol,
+        bloqueo de cuentas, primer ingreso del prestador (cambio de contraseña,
+        aceptación de T&C de prestadores y del aviso "Compromiso con la calidad").
+     B. Panel del viajero: explorar y filtrar, ficha del emprendimiento con
+        modalidades, adicionales, política de cancelación y calificaciones;
+        solicitud de reserva con total calculado; "Mis reservas" con estado,
+        datos revelados al aceptar, cancelación y evaluación.
+     C. Panel del emprendedor: bandeja de solicitudes, calendario por modalidad,
+        sincronización con Google Calendar, ficha del emprendimiento, modalidades,
+        adicionales, política de cancelación, propuestas de cambio sujetas a
+        aprobación, evaluaciones recibidas (responder / pedir revisión), estado de
+        permanencia y plan.
+
+2.2  Lo que se agrega por decisión del equipo (prioridad secundaria)
+     D. Panel de administrador completo (originalmente del otro grupo): cuentas,
+        emprendimientos, aprobación de cambios, moderación de evaluaciones,
+        permanencia, planes y suscripciones, reservas, registro de actividad,
+        notificaciones. Debe respetar el contrato de integración (sección 14).
+     E. Portada sencilla (el panel principal oficial es del otro grupo).
+
+2.3  Nuevos requerimientos de BioTour (08-12-2026) incorporados
+     Ver sección 18 (historias HU-10 a HU-19 y requisitos RF-10 a RF-21 propuestos
+     para agregar al informe).
+
+2.4  Prioridad MoSCoW (para cumplir los plazos del semestre)
+     DEBE (núcleo, sin esto no hay entrega):
+       - Todo lo de las versiones anteriores (HU-01 a HU-06, login, admin básico).
+       - Emprendimiento con modalidades y servicios adicionales; total automático.
+       - Política de cancelación visible y guardada en la reserva.
+       - Ocultar ubicación exacta y contacto hasta que la reserva esté aceptada.
+       - Aceptación de T&C (viajero y prestador) y aviso de calidad.
+       - Calificaciones verificadas con moderación previa y "Nuevo en BioTour".
+       - Exportación del calendario a Google Calendar mediante enlace iCal (ICS).
+     DEBERÍA:
+       - Cancelación de reservas aceptadas con porcentaje de devolución
+         informativo y seguimiento del reembolso.
+       - Respuesta pública del prestador y solicitud de revisión de una evaluación.
+       - Estado de permanencia + notificación al admin (< 3,0 con ≥ 5
+         evaluaciones) + suspensión confirmada por el admin.
+       - Registro de planes y suscripciones (estados, período de gracia, pagos
+         registrados a mano).
+       - Notificaciones dentro de la plataforma (campana).
+     PODRÍA (solo si sobra tiempo):
+       - Sincronización en tiempo real con la API de Google Calendar (OAuth),
+         incluida la importación de días ocupados desde Google.
+       - Mostrar la calificación y reseñas de Google del emprendimiento (Google
+         Places API).
+       - Correos automáticos.
+       - Filtro automático de palabras ofensivas como ayuda al moderador.
+       - Reincorporación con período de seguimiento de 90 días.
+
+2.5  Fuera del alcance (no construir)
+     - Pasarela de pagos, cobros automáticos o custodia de dinero (las reservas se
+       pagan por transferencia directa al prestador; las suscripciones se registran
+       a mano). Facturación electrónica.
+     - Aplicaciones nativas iOS/Android.
+     - Producción audiovisual y administración de redes sociales (beneficio del
+       Plan 2, fuera del software).
+     - Venta de transporte externo.
+     - Chat en tiempo real entre usuarios.
+     - Gestión de reclamos ante SERNAC o procesos legales.
+     - Reprogramación automática de reservas (se coordina directamente; se puede
+       cancelar y volver a solicitar).
+
+
+--------------------------------------------------------------------------------
+3. ROLES, PERMISOS Y NAVEGACIÓN POR ROL
+--------------------------------------------------------------------------------
+
+3.1  Roles
+     - Visitante (sin sesión): portada, catálogo, ficha pública y T&C.
+     - Viajero: se registra solo (mayor de 18 años). Solicita, cancela y evalúa.
+     - Emprendedor (prestador turístico): cuenta creada por el administrador.
+       Gestiona solo sus emprendimientos, modalidades, adicionales, calendario,
+       solicitudes y evaluaciones.
+     - Administrador (BioTour).
+
+3.2  Matriz de permisos (se valida SIEMPRE en el backend)
+
+     Funcionalidad                                  Visit. Viaj. Empr.  Admin
+     Ver catálogo, ficha pública, calificaciones      Sí    Sí    Sí     Sí
+     Crear cuenta de viajero                          Sí    -     -      -
+     Enviar solicitud de reserva / ver estado         No    Sí    No     No
+     Cancelar su reserva                              No    Sí    Sí(1)  No
+     Ver ubicación exacta, contacto y datos banc.     No    Sí(2) Sí(1)  Sí
+     Evaluar una experiencia                          No    Sí(3) No     No
+     Aceptar o rechazar solicitudes                   No    No    Sí(1)  No
+     Calendario, modalidades, adicionales, política   No    No    Sí(1)  Sí
+     Proponer cambios de fotos / info pública         No    No    Sí(1)  -
+     Responder evaluación / pedir revisión            No    No    Sí(1)  -
+     Aprobar cambios / moderar evaluaciones           No    No    No     Sí
+     Cuentas, emprendimientos, planes, suscripciones  No    No    No     Sí
+     Suspender / reincorporar prestadores             No    No    No     Sí
+     Registro de actividad                            No    No    No     Sí
+
+     (1) Solo de sus propios emprendimientos.
+     (2) Solo de reservas propias en estado ACEPTADA.
+     (3) Solo reservas propias ACEPTADAS ya finalizadas, una vez, dentro de 30 días.
+
+3.3  Redirección después del inicio de sesión
+     - viajero      → la página desde donde venía o /explorar
+     - emprendedor  → primer ingreso: /bienvenida-prestador (cambiar contraseña,
+                      aceptar T&C de prestadores y "Compromiso con la calidad");
+                      luego /emprendedor/solicitudes
+     - admin        → /administracion
+     - Si cambió la versión de los T&C, se pide nueva aceptación antes de seguir.
+
+3.4  Cuentas bloqueadas o suspendidas
+     - Usuario bloqueado: no inicia sesión; ve "Tu cuenta no está habilitada.
+       Motivo: ... Puedes solicitar revisión a BioTour." (T&C: se informa el motivo).
+     - Se revisa el bloqueo en cada petición autenticada (no solo al iniciar sesión).
+     - Emprendimiento SUSPENDIDO (por calificación o falta de pago): el prestador sí
+       puede entrar a su panel (debe cumplir reservas ya confirmadas y reembolsos),
+       pero sus modalidades no aparecen en el catálogo ni aceptan nuevas
+       solicitudes.
+
+
+--------------------------------------------------------------------------------
+4. TECNOLOGÍAS, LENGUAJES Y FRAMEWORKS
+--------------------------------------------------------------------------------
+
+4.1  Lenguajes: Python 3.12+, JavaScript (ES2022+) con JSX, SQL (MySQL vía ORM),
+     JSON (columnas JSON de MySQL), HTML5, CSS3. Sin TypeScript.
+
+4.2  Backend
+     - Django 5.2 LTS + Django REST Framework.
+     - djangorestframework-simplejwt con "token_blacklist".
+     - django-cors-headers, django-filter, drf-spectacular (/api/docs/).
+     - mysqlclient (en macOS: brew install mysql-client pkg-config).
+     - Pillow (validación de imágenes), django-environ (variables de entorno).
+     - icalendar (generar el calendario ICS para Google Calendar).
+     - cryptography (cifrar datos bancarios y tokens de Google en la base).
+     - [PODRÍA] google-api-python-client, google-auth, google-auth-oauthlib
+       (Google Calendar API) y requests (Google Places API).
+     - Gunicorn (producción).
+     - Tareas programadas: comandos de gestión de Django ejecutados por cron del
+       servidor (en desarrollo se ejecutan a mano). Sin Celery, para mantenerlo
+       simple.
+
+4.3  Frontend
+     - React 19 con Vite, React Router 7 (modo librería), Axios.
+     - Bootstrap 5 + hoja de estilos propia con variables CSS.
+     - date-fns (locale "es").
+     - Componentes propios: Calendario, SelectorEstrellas, BarraPolitica.
+
+4.4  Base de datos: una sola, MySQL 8.4 LTS / MariaDB (relacional; columnas JSON
+     para los datos de forma variable).
+
+4.5  Infraestructura: Docker Compose (MySQL, Adminer),
+     Git + GitHub, GitHub Actions; producción con Linux + Nginx + Gunicorn + HTTPS
+     (Let's Encrypt) + cron. Microsoft Planner/Excel y Figma.
+     Servicios externos: Google Cloud (proyecto con Calendar API y, opcional,
+     Places API). En desarrollo, la pantalla de consentimiento OAuth queda en modo
+     "prueba" (cuentas de prueba registradas).
+
+4.6  Pruebas y calidad: pytest + pytest-django + pytest-cov (≥ 70 %), APITestCase,
+     Jest + React Testing Library (babel-jest + jsdom), Postman + Newman, Locust,
+     script de concurrencia, flake8, ESLint, pip-audit, npm audit.
+
+
+--------------------------------------------------------------------------------
+5. ARQUITECTURA (RESUMEN 4+1 APLICADO)
+--------------------------------------------------------------------------------
+
+5.1  SPA en React que consume una API REST en Django/DRF por HTTPS. JWT en el
+     encabezado Authorization (no en cookies).
+
+5.2  Componentes en ejecución
+     Navegador (React) ⇄ HTTPS ⇄ Nginx ⇄ Gunicorn ⇄ Django + DRF
+                                          ├─ ORM      → MySQL
+                                          ├─ (salida) → Google Calendar API / Places API
+                                          └─ (entrada) ← Google Calendar lee el
+                                                         enlace ICS del emprendedor
+     cron del servidor → comandos de gestión (suscripciones, permanencia,
+     sincronización de calendarios).
+     Desarrollo: Vite (5173) con proxy a Django (8000); MySQL (3306) en Docker
+     o instalado con Homebrew.
+
+5.3  Apps de Django
+     - usuarios        → cuentas, registro, login, perfiles, aceptación de T&C.
+     - catalogo        → emprendimientos, modalidades, adicionales, fotos,
+                         actividades, búsqueda y ficha pública.
+     - reservas        → solicitudes, cálculo de totales, estados, cancelación,
+                         reglas de fechas y concurrencia.
+     - emprendedor     → endpoints del panel del prestador (sin modelos propios).
+     - calificaciones  → evaluaciones, moderación, promedios, permanencia.
+     - suscripciones   → planes, suscripciones, pagos registrados.
+     - integraciones   → calendario ICS, Google Calendar, Google Places.
+     - comun           → registro de actividad, notificaciones, permisos,
+                         paginación, errores, validadores, cifrado.
+
+5.4  La lógica de negocio vive en services.py de cada app (aceptar reserva, calcular
+     total, calcular devolución, publicar evaluación, recalcular permanencia).
+     Las vistas solo validan permisos, llaman al servicio y responden.
+
+
+--------------------------------------------------------------------------------
+6. ESTRUCTURA DEL REPOSITORIO
+--------------------------------------------------------------------------------
+
+Repositorio oficial: https://github.com/JuanCarlosMA001/BIOTOUR.git
+Copia local: PROYECTO INTEGRADO/BIOTOUR/  (rama principal: main)
+La jerarquía ya está creada; las carpetas vacías tienen un .gitkeep (se borra
+cuando la carpeta reciba archivos reales). En .gitignore: ignorar el contenido de
+backend/media/ pero conservar sus .gitkeep.
+
+BIOTOUR/
+  README.md, INSTRUCCIONES_BIOTOUR.txt, docker-compose.yml, .env.example,
+  .gitignore, .github/workflows/ci.yml
+  backend/
+    manage.py, requirements.txt, requirements-dev.txt, pytest.ini, .flake8
+    config/settings/        (base, dev, prod), urls, wsgi
+    apps/usuarios/          (models, serializers, views, permissions, services,
+                             authentication, urls, admin, tests/)
+    apps/catalogo/          (ídem + filters.py + management/commands/
+                             cargar_datos_demo)
+    apps/reservas/          (ídem)
+    apps/emprendedor/       (sin modelos)
+    apps/calificaciones/    (ídem + management/commands/revisar_permanencia)
+    apps/suscripciones/     (ídem + management/commands/actualizar_suscripciones)
+    apps/integraciones/     (ics.py, google_calendar.py, google_places.py +
+                             management/commands/sincronizar_calendarios)
+    apps/comun/             (models.py, actividad.py, notificaciones.py,
+                             permisos.py, paginacion.py, excepciones.py,
+                             validadores.py, cifrado.py)
+    media/servicios, media/pendientes
+    scripts/                (respaldos, prueba de concurrencia)
+  frontend/
+    package.json, vite.config.js, ESLint, jest.config.js, babel.config.js
+    public/
+    src/
+      main.jsx, App.jsx, router.jsx
+      services/     (api.js, authService, catalogoService, reservasService,
+                     emprendedorService, calificacionesService, adminService)
+      context/      (AuthContext, NotificacionesContext)
+      hooks/        (useAuth, useFetch, useDebounce)
+      components/comunes/      (Header, Footer, Boton, Calendario, EstadoBadge,
+                                Paginacion, RutaProtegida, ModalConfirmacion,
+                                Cargando, MensajeVacio, Alerta, Campana)
+      components/viajero/      (TarjetaEmprendimiento, Filtros, TarjetaModalidad,
+                                SelectorAdicionales, ResumenTotal,
+                                PoliticaCancelacion, BloqueCalificacion,
+                                ListaResenas, SelectorEstrellas)
+      components/emprendedor/  (LayoutEmprendedor, FormModalidad,
+                                FormAdicional, SelectorPolitica,
+                                AvisoCalidad, EnlaceCalendario)
+      components/admin/        (LayoutAdmin, TablaDatos, ComparadorCambios,
+                                TarjetaIndicador)
+      pages/publico/   (Inicio, Explorar, FichaEmprendimiento, NuestraHistoria,
+                        TerminosViajeros, TerminosPrestadores, Privacidad,
+                        NoEncontrado, AccesoDenegado)
+      pages/auth/      (Login, Registro, CambiarPassword, MiCuenta,
+                        BienvenidaPrestador, AceptarTerminos)
+      pages/viajero/   (SolicitarReserva, MisReservas, DetalleReserva,
+                        EvaluarExperiencia)
+      pages/emprendedor/ (Solicitudes, Calendario, MiEmprendimiento, Modalidades,
+                          Adicionales, Evaluaciones, MisCambios, MiPlan,
+                          SincronizarCalendario)
+      pages/admin/     (Dashboard, Emprendedores, Emprendimientos, Viajeros,
+                        SolicitudesCambio, ModeracionEvaluaciones, Permanencia,
+                        Planes, Suscripciones, Reservas, RegistroActividad,
+                        Actividades)
+      styles/, utils/ (formatoCLP, formatoFecha, estados, politicas, rangos)
+      assets/imagenes/logo-biotour.jpg  (logo oficial entregado por BioTour)
+      assets/fuentes/
+      __tests__/
+  docs/
+    informes/, prototipo/, pruebas/, postman/, locust/, despliegue/
+    legal/      (T&C de viajeros y de prestadores, v1.0 borrador)
+    cliente/    (información enviada por BioTour e imágenes: planes, política de
+                 cancelación, calificaciones, aviso de calidad, logo)
+
+
+--------------------------------------------------------------------------------
+7. LÓGICA DE BASE DE DATOS – MYSQL (ESTRUCTURADA)
+--------------------------------------------------------------------------------
+
+Convenciones: PK autoincrementales; FK con integridad referencial; montos en CLP
+como enteros; fechas de reserva como DATE; horas como TIME; marcas de tiempo con
+zona horaria (USE_TZ, "America/Santiago"). Campos sensibles (datos bancarios,
+tokens) cifrados con una clave del .env.
+
+Diagrama de relaciones (resumen):
+  usuario 1─1 perfil_emprendedor
+  usuario(emprendedor) 1─N emprendimiento 1─N modalidad 1─N disponibilidad
+  emprendimiento 1─N servicio_adicional N─M modalidad (compatibilidad)
+  emprendimiento 1─N foto (opcionalmente ligada a una modalidad)
+  emprendimiento N─M actividad
+  usuario(viajero) 1─N reserva N─1 modalidad;  reserva 1─N reserva_adicional
+  reserva 1─0..1 evaluacion
+  usuario(emprendedor) 1─N suscripcion N─1 plan;  suscripcion 1─N pago_suscripcion
+  usuario(emprendedor) 1─0..1 conexion_google;  emprendimiento 1─1 calendario_ics
+
+7.1  usuario  (usuario personalizado; el correo es el login) – TABLA COMPARTIDA
+     - id, email (único, minúsculas), password (hash PBKDF2), nombre, telefono
+       (opcional para viajero)
+     - rol: VIAJERO | EMPRENDEDOR | ADMIN
+     - bloqueado (bool), motivo_bloqueo (texto), bloqueado_en
+     - debe_cambiar_password (bool)
+     - declara_mayor_edad (bool; obligatorio verdadero para viajeros)
+     - terminos_version, terminos_aceptados_en (versión de T&C aceptada: "1.0")
+     - privacidad_aceptada_en
+     - is_active, is_staff, creado_en, ultimo_acceso, eliminado_en (anonimizado)
+
+7.2  perfil_emprendedor  (1 a 1 con usuario EMPRENDEDOR)
+     - id, usuario_id (único)
+     - razon_social o nombre legal, rut (opcional), registro_sernatur (texto,
+       opcional; T&C prestadores 3)
+     - telefono_contacto, correo_contacto (se muestran al viajero solo con reserva
+       ACEPTADA)
+     - banco, tipo_cuenta, numero_cuenta, titular, rut_titular (CIFRADOS; se muestran
+       al viajero solo con reserva ACEPTADA)
+     - terminos_prestador_version, terminos_prestador_aceptados_en
+     - compromiso_calidad_aceptado_en (aviso obligatorio "Compromiso con la
+       calidad")
+
+7.3  emprendimiento  (la "ficha comercial única")
+     - id, emprendedor_id FK
+     - nombre, descripcion
+     - tipo: ALOJAMIENTO | EXPERIENCIA  (define la lógica de fechas)
+     - categoria: CABANAS | CAMPING | HOSPEDAJE | CANOPY | CABALGATA | TOUR |
+       OTRA_EXPERIENCIA (valores controlados; índice)
+     - comuna (lista controlada, sección 7.16; índice), sector (texto público)
+     - Datos PRIVADOS hasta reserva aceptada: direccion_exacta, latitud, longitud,
+       indicaciones_acceso
+     - hora_ingreso, hora_salida (alojamientos; por defecto 15:00 y 12:00)
+     - incluye, no_incluye, restricciones, requisitos_participacion,
+       condiciones_seguridad, normas (textos; T&C prestadores 7)
+     - politica_cancelacion: FLEXIBLE | MODERADA | ESTRICTA (obligatoria al
+       publicar; el emprendedor la cambia cuando quiera; solo afecta reservas
+       nuevas)
+     - accesible (bool), accesibilidad_detalle
+     - estado: BORRADOR | PUBLICADO | SUSPENDIDO_CALIFICACION | SUSPENDIDO_PAGO |
+       DESACTIVADO   (solo PUBLICADO aparece en el catálogo; índice)
+     - calificacion_promedio (decimal con 2 decimales, cacheado; nulo si no hay)
+     - cantidad_evaluaciones (entero, cacheado)
+     - estado_permanencia: NUEVO | ACTIVO_DESTACADO | ACTIVO | EN_OBSERVACION |
+       SUSPENDIDO
+     - en_seguimiento_hasta (fecha; reincorporación con seguimiento de 90 días)
+     - precio_desde (entero cacheado = precio mínimo de sus modalidades activas;
+       índice, para filtrar y ordenar rápido)
+     - google_place_id (opcional), creado_en, actualizado_en
+
+7.4  modalidad  (alternativa reservable dentro del emprendimiento)
+     Ejemplos: "Cabaña 2 personas", "Cabaña 6 personas", "Circuito canopy 300 m".
+     - id, emprendimiento_id FK, nombre, descripcion, caracteristicas
+     - precio (entero CLP > 0), tipo_precio: POR_PERSONA_NOCHE | POR_NOCHE |
+       POR_PERSONA | POR_GRUPO
+     - capacidad_minima (por defecto 1), capacidad_maxima
+     - duracion_minutos (experiencias), hora_inicio (experiencias; se usa para
+       calcular plazos de cancelación)
+     - activo (bool), orden, creado_en, actualizado_en
+     - Índices: (emprendimiento_id, activo), (precio)
+     - Al crear/editar/desactivar una modalidad se recalcula precio_desde.
+
+7.5  servicio_adicional
+     Ejemplos: tinaja, desayuno, alimentación, traslado, arriendo de equipo.
+     - id, emprendimiento_id FK, nombre, descripcion, precio (entero CLP)
+     - tipo_cobro: POR_RESERVA | POR_PERSONA | POR_NOCHE | POR_PERSONA_NOCHE |
+       POR_UNIDAD
+     - cantidad_maxima (para POR_UNIDAD), activo
+     - Tabla adicional_modalidad (adicional_id, modalidad_id; clave única):
+       modalidades con las que es compatible.
+
+7.6  foto
+     - id, emprendimiento_id FK, modalidad_id FK opcional (nulo = foto general de la
+       ficha), imagen, texto_alternativo, orden, es_portada, creado_en
+     - Solo fotos PUBLICADAS; las propuestas esperan en media/pendientes.
+
+7.7  actividad  y  emprendimiento_actividad (N─M) para el filtro de actividades.
+
+7.8  disponibilidad  (por MODALIDAD)
+     - id, modalidad_id FK, fecha, estado: LIBRE | BLOQUEADA | RESERVADA
+     - reserva_id FK opcional, origen: MANUAL | RESERVA | GOOGLE
+     - UNIQUE (modalidad_id, fecha)  ← última barrera contra duplicados
+     - Un día sin fila es LIBRE. Al habilitar un día bloqueado se elimina la fila.
+     - Cada modalidad es UNA unidad reservable por día (una cabaña concreta, un
+       turno de circuito). Si un complejo tiene 3 cabañas iguales, se registran
+       como 3 modalidades ("Cabaña 4p – N°1", "N°2", "N°3") (decisión D-02).
+
+7.9  reserva
+     - id, codigo único "BT-2026-001"
+     - viajero_id FK, modalidad_id FK (el emprendimiento se obtiene de la modalidad)
+     - fecha_inicio, fecha_fin, cantidad_personas
+     - Copias al momento de solicitar (no cambian si el prestador edita después;
+       T&C: "los cambios no afectan reservas confirmadas"):
+         precio_unitario, tipo_precio, politica_cancelacion, hora_inicio_servicio
+     - subtotal_modalidad, total_adicionales, total_estimado (calculados SIEMPRE por
+       el backend)
+     - mensaje_viajero (opcional, máx. 500)
+     - estado: PENDIENTE | ACEPTADA | RECHAZADA | CANCELADA_VIAJERO |
+       CANCELADA_PRESTADOR
+     - motivo_rechazo, respondida_en
+     - cancelada_en, motivo_cancelacion, porcentaje_devolucion (0, 50 o 100;
+       informativo)
+     - estado_reembolso: NO_APLICA | PENDIENTE | REALIZADO; reembolso_marcado_en
+       (lo marca el prestador; BioTour no mueve dinero)
+     - pago_recibido (bool), pago_recibido_en (lo marca el prestador; registro
+       informativo de la transferencia directa)
+     - creada_en, actualizada_en
+     - "Finalizada" NO es un estado guardado: se deduce (ACEPTADA y fecha_fin
+       anterior a hoy). Así no se necesita una tarea programada.
+     - Índices: (modalidad_id, estado), (viajero_id, creada_en), codigo.
+
+7.10 reserva_adicional
+     - id, reserva_id FK, adicional_id FK, cantidad, precio_unitario (copia),
+       tipo_cobro (copia), subtotal
+
+7.11 evaluacion  (una por reserva)
+     - id, reserva_id FK ÚNICO, emprendimiento_id FK, viajero_id FK
+     - calificacion_general 1..5 (OBLIGATORIA)
+     - atencion, limpieza, cumplimiento, calidad_seguridad, precio_calidad
+       (1..5, opcionales)
+     - comentario (opcional, máx. 2000)
+     - estado_moderacion: PENDIENTE | PUBLICADA | RECHAZADA; motivo_moderacion,
+       moderada_por, moderada_en
+     - alerta_palabras (bool; marcado por el filtro automático opcional)
+     - respuesta_prestador, respuesta_estado (PENDIENTE | PUBLICADA | RECHAZADA),
+       respuesta_en
+     - revision_solicitada (bool), motivo_revision, revision_resuelta_en
+     - creada_en
+     - Solo las PUBLICADAS se muestran y cuentan en el promedio.
+
+7.12 plan
+     - id, nombre, descripcion, beneficios (texto), precio_mensual (nulo = "a
+       convenir"), activo, orden
+     - Datos iniciales: los 3 planes de la sección 1.2 (valores referenciales).
+
+7.13 suscripcion
+     - id, emprendedor_id FK, plan_id FK, precio_acordado
+     - fecha_activacion, dia_renovacion, proximo_vencimiento
+     - estado: ACTIVA | EN_GRACIA | SUSPENDIDA_PAGO | SUSPENDIDA_CALIFICACION |
+       CANCELADA
+     - renovacion_automatica (bool), cancelacion_solicitada_en
+     - creado_en
+     pago_suscripcion: id, suscripcion_id FK, periodo_desde, periodo_hasta, monto,
+       fecha_pago, medio ("transferencia"), observacion, registrado_por (admin).
+
+7.14 Integraciones
+     calendario_ics: id, emprendimiento_id FK único, token (aleatorio largo,
+       único), creado_en, regenerado_en.
+     conexion_google [PODRÍA]: id, usuario_id FK único, refresh_token (cifrado),
+       calendario_destino_id, calendario_origen_id (para importar ocupados),
+       importar_ocupados (bool), conectado_en, ultima_sincronizacion, estado.
+     evento_google [PODRÍA]: reserva_id o disponibilidad_id, google_event_id (para
+       poder borrar/actualizar el evento).
+
+7.15 Reglas de negocio
+     A) Fechas
+        - ALOJAMIENTO: fecha_fin > fecha_inicio; ocupa las noches desde fecha_inicio
+          hasta el día anterior a fecha_fin. Máximo 30 noches.
+        - EXPERIENCIA: un solo día (fecha_fin = fecha_inicio).
+        - Sin fechas pasadas; máximo 12 meses hacia adelante.
+        - capacidad_minima ≤ personas ≤ capacidad_maxima de la modalidad.
+     B) Total estimado
+        subtotal_modalidad:
+          POR_PERSONA_NOCHE → precio × personas × noches  (12.000×2×1 = 24.000)
+          POR_NOCHE → precio × noches;  POR_PERSONA → precio × personas;
+          POR_GRUPO → precio
+          (en experiencias, "noches" = 1)
+        adicional (solo si es compatible con la modalidad y está activo):
+          POR_RESERVA → precio;  POR_PERSONA → precio × personas;
+          POR_NOCHE → precio × noches;  POR_PERSONA_NOCHE → precio × personas ×
+          noches;  POR_UNIDAD → precio × cantidad (≤ cantidad_maxima)
+        total_estimado = subtotal_modalidad + suma de adicionales.
+        El precio mostrado debe incluir impuestos y cargos obligatorios (T&C 7):
+        la interfaz lo indica como "Total (impuestos incluidos)".
+     C) Crear solicitud: transaction.atomic + select_for_update sobre la modalidad;
+        verificar emprendimiento PUBLICADO y modalidad activa; días libres; sin otra
+        solicitud PENDIENTE del mismo viajero para la misma modalidad y fechas
+        cruzadas; calcular totales; copiar precio, política y hora de inicio;
+        estado PENDIENTE; registro de actividad y notificación al prestador al
+        confirmar la transacción (on_commit). Las pendientes no ocupan días.
+     D) Aceptar: atomic + select_for_update (modalidad y reserva); sigue PENDIENTE;
+        días libres; crear filas RESERVADA (IntegrityError → 409); ACEPTADA;
+        rechazar automáticamente las pendientes cruzadas de esa modalidad con motivo
+        "Las fechas solicitadas ya no están disponibles"; notificar al viajero;
+        [PODRÍA] crear evento en Google Calendar.
+     E) Rechazar: PENDIENTE → RECHAZADA con motivo obligatorio; notificar.
+     F) Cancelar
+        - Viajero, reserva PENDIENTE → CANCELADA_VIAJERO, devolución NO_APLICA.
+        - Viajero, reserva ACEPTADA (antes del inicio) → se muestra primero el
+          porcentaje que corresponde y se pide confirmación; luego
+          CANCELADA_VIAJERO, se liberan los días, se guarda porcentaje_devolucion
+          calculado con la hora de la solicitud, estado_reembolso PENDIENTE si el
+          viajero informó pago (o si el prestador marcó pago_recibido) y el
+          porcentaje > 0.
+        - Prestador, reserva ACEPTADA → motivo obligatorio, CANCELADA_PRESTADOR,
+          devolución 100 % (T&C 12), reembolso PENDIENTE si hubo pago, se liberan
+          los días, se notifica al viajero y al admin (las cancelaciones
+          injustificadas pueden generar medidas administrativas).
+        - El prestador marca "reembolso realizado"; el admin ve los reembolsos
+          pendientes con más de 3 días hábiles.
+     G) Porcentaje de devolución (anticipación = inicio programado − momento de la
+        solicitud; inicio programado = fecha_inicio + hora_ingreso del alojamiento o
+        hora_inicio de la experiencia; cada día = 24 horas):
+          FLEXIBLE: ≥ 24 h → 100 %;  < 24 h → 0 %
+          MODERADA: ≥ 5 días → 100 %;  ≥ 24 h y < 5 días → 50 %;  < 24 h → 0 %
+          ESTRICTA: ≥ 14 días → 100 %;  ≥ 7 y < 14 días → 50 %;  < 7 días → 0 %
+        Se usa la política COPIADA en la reserva, no la actual del emprendimiento.
+     H) Calendario: no se puede bloquear un día RESERVADO; al bloquear días con
+        solicitudes pendientes se advierte cuántas se verán afectadas; habilitar
+        solo días BLOQUEADOS de origen MANUAL (los de origen GOOGLE se liberan
+        desde Google).
+     I) Evaluaciones
+        - Puede evaluar: el viajero de una reserva ACEPTADA cuya fecha_fin ya pasó,
+          dentro de los 30 días corridos siguientes, una sola vez.
+        - Queda PENDIENTE de moderación. El moderador NO puede rechazar por ser
+          negativa; solo por contenido no permitido (groserías, insultos, amenazas,
+          discriminación, datos personales, publicidad, información
+          deliberadamente falsa, extorsión). El motivo se informa al viajero.
+        - Al publicar o retirar una evaluación se recalculan calificacion_promedio,
+          cantidad_evaluaciones y estado_permanencia del emprendimiento.
+        - La respuesta del prestador también pasa por moderación.
+        - El prestador puede solicitar revisión de una evaluación publicada (por
+          fraude u ofensa); el admin la resuelve.
+     J) Promedio y rangos (se muestran con 1 decimal + cantidad de evaluaciones)
+          4,5 a 5,0 Excelente | 4,0 a 4,4 Muy bueno | 3,0 a 3,9 Bueno |
+          2,0 a 2,9 Regular | 1,0 a 1,9 Deficiente
+          Sin evaluaciones → "Nuevo en BioTour" ("Sin evaluaciones todavía").
+        Etiquetas de cada estrella al evaluar: 5 Excelente (superó las
+        expectativas), 4 Muy bueno, 3 Aceptable, 2 Deficiente, 1 Muy deficiente.
+     K) Permanencia (con el promedio REAL, sin redondear)
+          ≥ 4,5 ACTIVO_DESTACADO | ≥ 4,0 ACTIVO | ≥ 3,0 EN_OBSERVACION |
+          < 3,0 y ≥ 5 evaluaciones → SUSPENDIDO (con < 5 evaluaciones no se
+          suspende, queda EN_OBSERVACION) | 0 evaluaciones → NUEVO
+        Cuando un emprendimiento cumple la condición de suspensión, el sistema
+        crea una notificación para BioTour ("bajó de 3 estrellas") y el
+        administrador CONFIRMA la suspensión (decisión D-11). Al confirmar:
+        estado SUSPENDIDO_CALIFICACION, se oculta del catálogo, se desactiva la
+        renovación de la suscripción y se notifica al prestador con el motivo.
+        Reincorporación: solo después de 30 días, la aprueba el admin y deja
+        en_seguimiento_hasta = hoy + 90 días.
+     L) Suscripción
+        - Vigencia mensual desde la activación; si el mes siguiente no tiene ese
+          día, vence el último día del mes.
+        - Sin pago al vencimiento → EN_GRACIA por 5 días corridos → luego
+          SUSPENDIDA_PAGO (emprendimientos SUSPENDIDO_PAGO, fuera del catálogo).
+          Pagar dentro de la gracia no cambia el día de renovación.
+        - Los pagos los registra el admin a mano (transferencia).
+        - La suspensión no libera al prestador de las reservas ya confirmadas.
+
+7.16 Comunas de la Región del Biobío (lista controlada, 33)
+     Concepción: Concepción, Coronel, Chiguayante, Florida, Hualpén, Hualqui, Lota,
+     Penco, San Pedro de la Paz, Santa Juana, Talcahuano, Tomé.
+     Arauco: Arauco, Cañete, Contulmo, Curanilahue, Lebu, Los Álamos, Tirúa.
+     Biobío: Alto Biobío, Antuco, Cabrero, Laja, Los Ángeles, Mulchén, Nacimiento,
+     Negrete, Quilaco, Quilleco, San Rosendo, Santa Bárbara, Tucapel, Yumbel.
+
+7.17 Usuario de base de datos propio (biotour_app) con privilegios mínimos sobre la
+     base "biotour". Nunca root.
+
+
+--------------------------------------------------------------------------------
+8. TABLAS DE FLUJO CON EL ADMINISTRADOR (MISMA BASE MYSQL)
+--------------------------------------------------------------------------------
+
+Viven en la misma base MySQL "biotour", con llaves foráneas reales. Los datos de
+forma variable van en columnas JSON. Si guardar un aviso o un registro falla, la
+acción principal NO falla (se registra el error en el log).
+
+8.1  solicitud_cambio  (RF-09, HU-05, HU-09)
+     - id, emprendimiento_id, modalidad_id (opcional), emprendedor_id
+     - tipo: FOTOGRAFIA | ELIMINAR_FOTOGRAFIA | INFORMACION_PUBLICA |
+       DATOS_BANCARIOS | CAMBIO_PLAN
+     - datos_actuales (copia para comparar), datos_nuevos (solo lo que cambia;
+       los datos bancarios propuestos se guardan cifrados)
+     - comentario_emprendedor, estado (PENDIENTE | APROBADA | RECHAZADA),
+       comentario_admin, creado_en, revisado_en, revisado_por
+     - Índices: (estado, creado_en), (emprendedor_id, estado),
+       (emprendimiento_id).
+     - Una solicitud pendiente por campo; una nueva reemplaza a la anterior.
+     - Aprobar aplica los cambios en MySQL (o publica la foto); si falla, sigue
+       pendiente. Rechazar borra la foto pendiente y guarda el comentario.
+
+8.2  registro_actividad  (trazabilidad; solo se agregan filas)
+     usuario_id, rol, accion ("reserva.creada", "reserva.aceptada",
+     "reserva.cancelada_viajero", "reserva.cancelada_prestador",
+     "reembolso.realizado", "calendario.bloqueo", "modalidad.creada",
+     "politica.cambiada", "evaluacion.publicada", "evaluacion.rechazada",
+     "permanencia.suspension_confirmada", "suscripcion.pago_registrado",
+     "terminos.aceptados", "usuario.bloqueado", "login.exitoso", "login.fallido",
+     ...), entidad, entidad_id, detalle (sin datos personales, sin datos bancarios),
+     ip, fecha. Índices: fecha, (usuario_id, fecha), (entidad, entidad_id).
+
+8.3  notificacion  (avisos dentro de la plataforma)
+     - id, destinatario_id (o destinatario_rol "ADMIN" para todos los admins),
+       tipo, titulo, mensaje, enlace (ruta del frontend), datos, leida, creado_en
+     - Tipos: nueva_solicitud, solicitud_aceptada, solicitud_rechazada,
+       reserva_cancelada, reembolso_pendiente, evaluacion_por_moderar,
+       evaluacion_publicada, evaluacion_rechazada, respuesta_publicada,
+       revision_solicitada, permanencia_bajo_minimo (aviso pedido por BioTour),
+       suscripcion_en_gracia, suscripcion_suspendida, cambio_aprobado,
+       cambio_rechazado, evaluar_experiencia (recordatorio tras la estadía).
+     - Índices: (destinatario_id, leida, creado_en), (destinatario_rol, leida).
+     - [PODRÍA] Las notificaciones importantes también se envían por correo.
+
+8.4  cache_google_places [PODRÍA, no implementada]
+     place_id, rating, cantidad, reseñas (máx. 5), obtenido_en. Se refresca como
+     máximo una vez al día y se respeta la atribución obligatoria de Google.
+
+
+--------------------------------------------------------------------------------
+9. API REST (CONTRATO)
+--------------------------------------------------------------------------------
+
+Prefijo /api/v1/. JSON. Paginación (12 en catálogo, 20 en tablas). Errores:
+{ "error": "mensaje", "detalle": { campo: [mensajes] } }. Códigos: 400, 401, 403,
+404 (también para recursos ajenos), 409 (conflicto de estado/fechas), 429.
+
+9.1  Autenticación
+     POST  /auth/registro/            nombre, email, password, password2, telefono?,
+                                      declara_mayor_edad, acepta_terminos,
+                                      acepta_privacidad, terminos_version
+     POST  /auth/login/               → access, refresh, usuario {id, nombre, rol,
+                                      debe_cambiar_password,
+                                      requiere_aceptar_terminos,
+                                      requiere_compromiso_calidad}
+     POST  /auth/refresh/ ; POST /auth/logout/
+     GET/PATCH /auth/me/ ; POST /auth/cambiar-password/
+     POST  /auth/aceptar-terminos/    tipo (viajero|prestador), version
+     POST  /auth/compromiso-calidad/  (prestador)
+     POST  /auth/cerrar-cuenta/       viajero (T&C 32): anonimiza si no tiene
+                                      reservas ACEPTADAS futuras
+     GET   /legal/terminos/?tipo=viajero|prestador  → versión vigente
+
+9.2  Catálogo público
+     GET /catalogos/        comunas, categorías, actividades, tipos de precio,
+                            políticas de cancelación (con sus tramos)
+     GET /emprendimientos/  filtros: q, comuna, categoria, tipo, actividad,
+                            precio_min, precio_max (sobre modalidades),
+                            personas (alguna modalidad con capacidad suficiente),
+                            fecha_inicio + fecha_fin (alguna modalidad libre),
+                            accesible, calificacion_min, politica,
+                            orden (precio, -precio, calificacion, recientes)
+                            Cada resultado: nombre, comuna, sector, categoría,
+                            foto portada, precio_desde, calificación (promedio,
+                            cantidad, rango) o "Nuevo en BioTour".
+     GET /emprendimientos/{id}/   ficha pública: descripción, sector y comuna (NO
+                            dirección exacta ni coordenadas ni contacto), fotos,
+                            incluye/no incluye, restricciones, requisitos,
+                            seguridad, horarios, política de cancelación con
+                            tramos, modalidades activas (con fotos, precio,
+                            capacidad), adicionales activos con compatibilidad,
+                            calificación (promedio, cantidad, rango, promedio por
+                            criterio).
+     GET /emprendimientos/{id}/evaluaciones/?page=   publicadas, con respuesta del
+                            prestador publicada; nombre del viajero abreviado
+                            ("Alex V.").
+     GET /modalidades/{id}/disponibilidad/?desde&hasta  días no disponibles.
+     GET /emprendimientos/{id}/google/  [PODRÍA] calificación de Google cacheada.
+
+9.3  Viajero
+     GET  /reservas/cotizar/?modalidad_id&fecha_inicio&fecha_fin&personas&
+          adicionales=id:cantidad,...   → desglose y total (no guarda)
+     POST /reservas/          modalidad_id, fecha_inicio, fecha_fin,
+                              cantidad_personas, adicionales [{id, cantidad}],
+                              mensaje_viajero?, acepta_politica_cancelacion
+     GET  /reservas/mias/?estado=
+     GET  /reservas/{id}/     detalle; SI está ACEPTADA incluye además: dirección
+                              exacta, coordenadas, indicaciones, contacto y datos
+                              bancarios del prestador
+     GET  /reservas/{id}/cancelacion/   simulación: porcentaje de devolución si
+                              cancela ahora
+     POST /reservas/{id}/cancelar/      motivo?
+     POST /reservas/{id}/evaluacion/    calificacion_general, criterios?,
+                              comentario?
+     GET  /evaluaciones/mias/
+
+9.4  Emprendedor (rol EMPRENDEDOR + propiedad)
+     GET   /emprendedor/resumen/   pendientes, próximas reservas, cambios
+                                   pendientes, promedio y estado de permanencia,
+                                   estado de suscripción, reembolsos pendientes
+     Solicitudes y reservas:
+     GET   /emprendedor/solicitudes/?estado=&modalidad_id=
+     GET   /emprendedor/solicitudes/{id}/
+     POST  /emprendedor/solicitudes/{id}/aceptar/ ; .../rechazar/ (motivo)
+     POST  /emprendedor/reservas/{id}/cancelar/ (motivo obligatorio)
+     POST  /emprendedor/reservas/{id}/pago-recibido/ ; .../reembolso-realizado/
+     Emprendimiento:
+     GET   /emprendedor/emprendimientos/ ; GET /emprendedor/emprendimientos/{id}/
+     PATCH /emprendedor/emprendimientos/{id}/   SOLO edición directa: hora_ingreso,
+           hora_salida, incluye, no_incluye, restricciones, requisitos,
+           condiciones_seguridad, normas, politica_cancelacion, estado
+           (PUBLICADO ⇄ DESACTIVADO temporal). Otros campos → 400 "debe proponerse
+           como cambio".
+     CRUD  /emprendedor/emprendimientos/{id}/modalidades/   (crear, editar,
+           activar/desactivar; no se puede eliminar una modalidad con reservas
+           futuras ACEPTADAS, solo desactivar)
+     CRUD  /emprendedor/emprendimientos/{id}/adicionales/   (incluye
+           compatibilidad con modalidades)
+     Calendario:
+     GET   /emprendedor/modalidades/{id}/calendario/?mes=AAAA-MM
+     POST  /emprendedor/modalidades/{id}/calendario/bloquear/  y  /habilitar/
+     GET   /emprendedor/emprendimientos/{id}/calendario-ics/   enlace ICS
+     POST  /emprendedor/emprendimientos/{id}/calendario-ics/regenerar/
+     [PODRÍA] GET /integraciones/google/conectar/ (inicia OAuth) ;
+              GET /integraciones/google/callback/ ; POST .../desconectar/ ;
+              PATCH .../configuracion/ (calendario destino/origen, importar)
+     Cambios:
+     POST  /emprendedor/cambios/ ; POST /emprendedor/cambios/fotografia/
+           (multipart JPG/PNG/WebP, máx. 5 MB) ; GET /emprendedor/cambios/
+     Evaluaciones:
+     GET   /emprendedor/evaluaciones/
+     POST  /emprendedor/evaluaciones/{id}/responder/   respuesta
+     POST  /emprendedor/evaluaciones/{id}/solicitar-revision/   motivo
+     Plan:
+     GET   /emprendedor/suscripcion/ ; POST /emprendedor/suscripcion/
+           no-renovar/
+     Notificaciones (todos los roles):
+     GET   /notificaciones/?no_leidas=1 ; POST /notificaciones/{id}/leida/ ;
+     POST  /notificaciones/marcar-todas/
+
+9.5  Calendario ICS (público con token secreto)
+     GET /calendario/{token}.ics   eventos de todas las modalidades del
+     emprendimiento: reservas ACEPTADAS ("BT-2026-001 · Cabaña 4p · 2 personas ·
+     Alex V.") y días BLOQUEADOS ("Bloqueado"). Sin correo ni teléfono del viajero.
+     Responde con text/calendar. Regenerar el token invalida el enlace anterior.
+
+9.6  Administración (rol ADMIN)
+     GET    /administracion/resumen/   indicadores + alertas (permanencia bajo
+            mínimo, evaluaciones por moderar, cambios pendientes, suscripciones en
+            gracia, reembolsos atrasados, solicitudes sin respuesta > 48 h)
+     CRUD   /administracion/emprendedores/   (contraseña temporal, perfil, plan
+            inicial, bloquear/desbloquear con motivo, eliminar = anonimizar)
+     GET    /administracion/viajeros/ ; POST .../{id}/bloquear/ (motivo) ;
+            .../desbloquear/ ; DELETE (anonimizar)
+     CRUD   /administracion/emprendimientos/  (+ modalidades, adicionales, fotos;
+            publicar, desactivar)
+     CRUD   /administracion/actividades/
+     GET    /administracion/cambios/ ; GET .../{id}/ ; POST .../aprobar/ ;
+            POST .../rechazar/ (comentario)
+     GET    /administracion/evaluaciones/?estado=&alerta=&revision=
+     POST   /administracion/evaluaciones/{id}/publicar/ ; .../rechazar/ (motivo) ;
+            .../respuesta/publicar/ ; .../respuesta/rechazar/ ;
+            .../revision/resolver/ (mantener | retirar, con fundamento)
+     GET    /administracion/permanencia/   emprendimientos con promedio real,
+            cantidad, estado y si cumplen condición de suspensión
+     POST   /administracion/emprendimientos/{id}/suspender/ (motivo) ;
+            .../reincorporar/ (solo después de 30 días; fija seguimiento 90 días)
+     CRUD   /administracion/planes/
+     CRUD   /administracion/suscripciones/ ; POST .../{id}/pagos/ ;
+            POST .../{id}/suspender/ ; .../reactivar/
+     GET    /administracion/reservas/?estado=&reembolso=&desde=&hasta=
+     GET    /administracion/actividad/
+
+
+--------------------------------------------------------------------------------
+10. INTERFAZ: PANTALLAS Y FLUJOS
+--------------------------------------------------------------------------------
+
+Referencia visual: mockups de Figma (encabezado con logo "BIOTOUR – Discover •
+Travel • Experience", menú "Explorar destinos / Nuestra historia / Mis reservas",
+"Mi cuenta"; panel lateral verde "Espacio Emprendedor") y las imágenes enviadas
+por BioTour (tarjetas de política de cancelación con barras, formulario "¿Cómo fue
+tu experiencia?", rangos de calificación, lista con "Nuevo en BioTour", aviso
+"Compromiso con la calidad").
+
+10.1 Públicas
+     /                   Portada: buscador (comuna, categoría, fechas, personas) y
+                         destacados.
+     /explorar           Filtros (comuna, categoría, actividades, precio, personas,
+                         fechas, accesible, calificación mínima, política de
+                         cancelación) y tarjetas: foto, nombre, comuna · sector,
+                         "Desde $12.000 por persona/noche", calificación "★ 4,9 ·
+                         Excelente · 42 evaluaciones" o "Nuevo en BioTour".
+     /emprendimientos/:id  Ficha:
+                         - galería, descripción, comuna y sector, actividades,
+                           accesibilidad;
+                         - aviso: "La ubicación exacta y los datos de contacto se
+                           comparten cuando el emprendedor confirma tu reserva";
+                         - MODALIDADES en tarjetas (fotos, capacidad, precio,
+                           duración); al elegir una: fechas (calendario con días no
+                           disponibles), personas, ADICIONALES compatibles con
+                           casillas y cantidad, y desglose del total en vivo;
+                         - qué incluye / no incluye, horarios, restricciones,
+                           requisitos, seguridad;
+                         - POLÍTICA DE CANCELACIÓN con tramos y barras de color
+                           (verde 100 %, dorado 50 %, gris 0 %);
+                         - CALIFICACIONES: promedio con 1 decimal, rango, cantidad,
+                           promedios por criterio y reseñas publicadas con la
+                           respuesta del prestador;
+                         - [PODRÍA] bloque separado "Calificación en Google" con
+                           atribución (nunca se mezcla con el promedio BioTour).
+     /terminos/viajeros, /terminos/prestadores, /privacidad
+                         Textos de los T&C v1.0 (desde docs/legal), con versión y
+                         fecha.
+     /login, /registro   Registro: nombre, correo, contraseña, teléfono opcional,
+                         casillas obligatorias "Declaro ser mayor de 18 años",
+                         "Acepto los Términos y condiciones para viajeros" (enlace)
+                         y "Acepto la Política de privacidad".
+     /403, /404
+
+10.2 Panel del viajero
+     /reservar/:modalidadId  "Un paso más cerca de tu viaje" (pasos 01 Explora → 02
+                         Tu cuenta → 03 Revisa y solicita → 04 Recibe una
+                         respuesta). Muestra emprendimiento, modalidad, fechas,
+                         personas, adicionales, desglose y total en CLP, política de
+                         cancelación resumida, casillas "He revisado el precio y las
+                         condiciones", "He leído la política de cancelación",
+                         "Entiendo que el emprendedor debe confirmar la solicitud",
+                         aviso "Enviar una solicitud no garantiza la disponibilidad"
+                         y "No pagarás ahora: el pago se coordina por transferencia
+                         directa con el emprendedor una vez aceptada".
+     /mis-reservas       Lista con código, foto, modalidad, fechas, total y estado
+                         (color + texto): Pendiente de respuesta, Aceptada,
+                         Rechazada (con motivo), Cancelada por ti, Cancelada por el
+                         emprendedor, Finalizada. Botones según estado: Cancelar,
+                         Evaluar experiencia (finalizada, dentro de 30 días),
+                         Ver detalle.
+     /mis-reservas/:id   Detalle. Si está ACEPTADA: dirección exacta y mapa,
+                         indicaciones de acceso, contacto del emprendedor y datos
+                         bancarios para la transferencia, con aviso "Verifica los
+                         datos antes de transferir y guarda tu comprobante".
+                         Cancelar: muestra antes "Si cancelas ahora te corresponde
+                         X % de devolución según la política <nombre>" y pide
+                         confirmación. Estado del reembolso si aplica.
+     /mis-reservas/:id/evaluar  Formulario "¿Cómo fue tu experiencia?":
+                         1) Calificación general (5 estrellas, obligatoria, con
+                         etiqueta de cada estrella), 2) "Cuéntanos un poco más":
+                         5 criterios opcionales, 3) "Comparte tu experiencia" (texto
+                         opcional), aviso "Recuerda evaluar con honestidad,
+                         responsabilidad y respeto" y botón "Publicar evaluación".
+                         Al enviar: "Tu evaluación será revisada por BioTour antes de
+                         publicarse".
+     /cuenta             Mis datos, contraseña, mis evaluaciones, cerrar cuenta.
+     Campana de notificaciones en el encabezado.
+
+10.3 Panel del emprendedor (menú lateral "Espacio Emprendedor")
+     /bienvenida-prestador  Primer ingreso: cambiar contraseña → leer y aceptar
+                         T&C de prestadores → aviso "Compromiso con la calidad"
+                         (tabla de rangos y estados de permanencia, condición de
+                         permanencia, casilla "Declaro haber leído y comprendido los
+                         estándares de calidad y las condiciones de permanencia en
+                         BioTour", botón "Continuar" deshabilitado hasta marcarla).
+     /emprendedor/solicitudes   Bandeja (filtros por estado y modalidad), panel
+                         "Revisa antes de responder" con adicionales y total,
+                         Aceptar / Rechazar (motivo). En reservas aceptadas:
+                         "Marcar pago recibido", "Cancelar reserva" (motivo; avisa
+                         que corresponde devolución del 100 %), "Marcar reembolso
+                         realizado". Las solicitudes con más de 48 h sin respuesta
+                         se destacan.
+     /emprendedor/calendario    Selector de modalidad y mes; grilla LUN–DOM con
+                         estado por color y texto (Crema libre, Terracota
+                         bloqueado, Verde reservado, Gris "ocupado en Google");
+                         selección múltiple para bloquear/habilitar.
+     /emprendedor/calendario/google  "Ver mis reservas en Google Calendar":
+                         enlace ICS con botón Copiar, instrucciones paso a paso
+                         (Google Calendar → Otros calendarios → "+" → Desde URL →
+                         pegar el enlace), aviso de que Google puede tardar varias
+                         horas en actualizar, botón "Generar nuevo enlace".
+                         [PODRÍA] botón "Conectar con Google" (sincronización al
+                         instante e importación de días ocupados).
+     /emprendedor/emprendimiento   Ficha en dos secciones:
+                         (1) "Se publica al guardar": horarios, incluye/no incluye,
+                             restricciones, requisitos, seguridad, normas,
+                             POLÍTICA DE CANCELACIÓN (3 tarjetas con tramos; aviso
+                             "El cambio aplica solo a reservas nuevas"),
+                             publicar/pausar.
+                         (2) "Requiere aprobación de BioTour": nombre, descripción,
+                             categoría, comuna/sector/dirección, actividades,
+                             accesibilidad, fotos, datos bancarios.
+     /emprendedor/modalidades   Lista y formulario: nombre, descripción,
+                         características, tipo y valor de precio, capacidad mínima
+                         y máxima, duración/hora de inicio (experiencias),
+                         activar/desactivar. Las fotos de la modalidad se proponen
+                         y quedan pendientes.
+     /emprendedor/adicionales   Lista y formulario: nombre, precio, tipo de cobro,
+                         cantidad máxima, modalidades compatibles (casillas),
+                         activo.
+     /emprendedor/evaluaciones  Promedio, rango, estado de permanencia (con
+                         explicación), lista de evaluaciones, responder, solicitar
+                         revisión.
+     /emprendedor/cambios       Historial de propuestas.
+     /emprendedor/plan          Plan contratado, próximo vencimiento, estado
+                         (activa / en gracia / suspendida), pagos registrados y
+                         opción "No renovar". Sin pagos en línea.
+     Botones grandes (≥ 44 px), pocas opciones por pantalla (R-01).
+
+10.4 Panel de administrador (menú lateral)
+     /administracion          Resumen: indicadores y ALERTAS (prestadores bajo 3,0
+                              con ≥ 5 evaluaciones, evaluaciones por moderar,
+                              cambios pendientes, suscripciones en gracia,
+                              reembolsos atrasados, solicitudes > 48 h).
+     /administracion/emprendedores, /viajeros, /emprendimientos (con modalidades,
+                              adicionales y fotos), /actividades
+     /administracion/cambios        Antes y después; aprobar o rechazar.
+     /administracion/evaluaciones   Cola de moderación (marcadas por palabras
+                              primero), vista de la evaluación y su reserva,
+                              publicar / rechazar con motivo de la lista de
+                              contenido no permitido; respuestas del prestador;
+                              solicitudes de revisión.
+     /administracion/permanencia    Tabla con promedio real, cantidad, estado;
+                              confirmar suspensión; reincorporar (≥ 30 días).
+     /administracion/planes, /suscripciones (registrar pagos, estados)
+     /administracion/reservas       Solo lectura, con filtro de reembolsos.
+     /administracion/actividad      Registro de actividad.
+
+10.5 Comportamiento común
+     - AuthContext + RutaProtegida por rol; si el backend pide aceptar T&C o el
+       compromiso de calidad, se redirige a la pantalla correspondiente.
+     - Access token en memoria, refresh en localStorage; interceptor de Axios.
+     - Formatos: "$24.000" (es-CL), "4,9" (coma decimal), "12 → 13 dic 2026".
+     - Estados de carga, vacío y error en cada pantalla.
+     - Accesibilidad: etiquetas, foco visible, contraste AA, texto alternativo,
+       estrellas utilizables con teclado y con texto ("4 de 5 estrellas").
+
+
+--------------------------------------------------------------------------------
+11. GUÍA DE ESTILO (RNF-06 Y RNF-07)
+--------------------------------------------------------------------------------
+
+11.1 Logo oficial: frontend/src/assets/imagenes/logo-biotour.jpg (negro sobre
+     blanco, con lema "Discover • Travel • Experience"). Para fondos oscuros
+     preparar una versión clara (SVG o PNG transparente) a partir del original.
+11.2 Colores (valores APROXIMADOS de los mockups; reemplazar por los de Figma):
+     Luz de amanecer (fondo) ≈ #FAFBDD · Verde Bosque (menú, botones) ≈ #4F6B4A ·
+     Verde Pastizal ≈ #8FA584 / suave #E6EAD8 · Verde Nativo (éxito) ≈ #2E7D32 ·
+     Naranjo Amanecer (acción principal) ≈ #F0862E · Café terracota (títulos,
+     bloqueado) ≈ #6B3328.
+     Colores de calificación (imágenes de BioTour): estrellas doradas ≈ #E0A92E;
+     Excelente verde ≈ #3F7F55, Muy bueno verde claro ≈ #6E9650, Bueno dorado
+     ≈ #B39440, Regular naranjo ≈ #C9843F, Deficiente rojo ≈ #B0544C.
+     Políticas: flexible verde, moderada dorado, estricta rojizo.
+11.3 Tipografía: Roc Grotesk para títulos (licencia Adobe; alternativa gratuita
+     "Anton" u "Oswald") y Quicksand para el cuerpo.
+11.4 Componentes reutilizables con el mismo estilo: botones, tarjetas, insignias de
+     estado (color + texto), calendario, estrellas, barras de política, modales,
+     tablas.
+11.5 Mobile first; revisar en 360, 768 y 1366 px; botones de 44 px o más.
+
+
+--------------------------------------------------------------------------------
+12. SEGURIDAD, PRIVACIDAD Y ÉTICA
+--------------------------------------------------------------------------------
+
+12.1 Autenticación: PBKDF2 + validadores de Django (mín. 8 caracteres); JWT acceso
+     15 min / refresco 1 día con rotación y lista negra; throttling en login y
+     registro (5/min); mensajes genéricos; bloqueo revisado en cada petición.
+12.2 Autorización: permisos por rol (EsViajero, EsEmprendedor, EsAdmin) y por objeto
+     (EsDuenoDelEmprendimiento, EsDuenoDeLaReserva); consultas siempre filtradas por
+     el usuario; 404 para recursos ajenos.
+12.3 Revelación progresiva de datos (T&C viajeros 5): dirección exacta,
+     coordenadas, indicaciones, contacto directo y datos bancarios del prestador
+     NUNCA salen en endpoints públicos ni en reservas no aceptadas. Se prueba con
+     casos específicos (CP-21, CP-22).
+12.4 Datos bancarios: cifrados en la base (Fernet con clave en .env), su cambio
+     requiere aprobación de BioTour (previene fraude por cuenta robada), no se
+     escriben en logs ni en el registro de actividad. La interfaz advierte al
+     viajero verificar antes de transferir.
+12.5 Entradas: serializadores de DRF; solo ORM (nunca SQL armado con texto del
+     usuario); React escapa contenido (prohibido
+     dangerouslySetInnerHTML; las reseñas se muestran como texto plano); imágenes
+     validadas (tipo real, 5 MB, nombre aleatorio).
+12.6 Integraciones: el token del ICS es aleatorio, largo y regenerable; el feed no
+     incluye correo ni teléfono del viajero. Los tokens OAuth de Google se guardan
+     cifrados, con el permiso mínimo (solo eventos de calendario), y se pueden
+     revocar con "Desconectar". La clave de Places API se restringe por IP/dominio.
+12.7 Producción: DEBUG desactivado, ALLOWED_HOSTS, HTTPS obligatorio, HSTS, CSP
+     básica, CORS solo al dominio del frontend, usuario de BD con privilegios
+     mínimos, respaldos (mysqldump), pip-audit y npm audit.
+12.8 Ética y ciudadanía digital (rúbrica 1.1.5.14)
+     - Mayoría de edad declarada y aceptación expresa y versionada de T&C y de la
+       política de privacidad.
+     - Datos mínimos; el prestador solo ve nombre y correo del viajero de SUS
+       reservas y debe usarlos solo para la reserva (T&C prestadores 23).
+     - Moderación imparcial: no se eliminan opiniones por ser negativas; todo
+       rechazo tiene motivo informado y se puede pedir revisión.
+     - Suspensión por calificación confirmada por una persona (no solo automática),
+       con motivo informado y opción de revisión ante error o manipulación.
+     - Reseñas verificadas (solo quien usó el servicio) para evitar manipulación.
+     - Eliminación de cuenta por anonimización, conservando lo necesario de las
+       reservas.
+     - Los T&C son borrador para revisión jurídica: se indica en la interfaz.
+
+
+--------------------------------------------------------------------------------
+13. TAREAS PROGRAMADAS (CRON EN PRODUCCIÓN, MANUAL EN DESARROLLO)
+--------------------------------------------------------------------------------
+
+- actualizar_suscripciones   (diario, 00:10): pasa a EN_GRACIA, SUSPENDIDA_PAGO y
+                             suspende/reactiva emprendimientos; notifica.
+- revisar_permanencia        (diario + después de cada moderación): recalcula
+                             promedios y estados; crea la notificación
+                             "permanencia_bajo_minimo" para el admin; controla el
+                             fin de los períodos de seguimiento.
+- recordar_evaluaciones      (diario): notificación "Evalúa tu experiencia" al día
+                             siguiente de finalizada una reserva (una sola vez).
+- alertas_operativas         (cada hora): solicitudes sin respuesta > 48 h y
+                             reembolsos con más de 3 días hábiles.
+- sincronizar_calendarios    [PODRÍA] (cada 30 min): importa días ocupados desde
+                             Google para quienes lo activaron.
+- respaldos                  (diario): mysqldump.
+
+
+--------------------------------------------------------------------------------
+14. CONTRATO DE INTEGRACIÓN CON EL OTRO GRUPO (ACTIVIDAD 3.6)
+--------------------------------------------------------------------------------
+
+14.1 Tabla de usuarios compartida (sección 7.1) con rol, bloqueo y versión de T&C.
+14.2 Colección solicitudes_cambio (8.1) y notificaciones (8.3) con estos formatos.
+14.3 Redirección por rol después del login (3.3).
+14.4 API documentada en /api/docs/.
+14.5 El modelo emprendimiento/modalidad/adicional reemplaza al antiguo "servicio":
+     el otro grupo debe conocer este cambio antes de construir su panel.
+14.6 Como también construimos el panel de administrador, antes de la integración
+     final (5.3) se acuerda cuál se usa o cómo se combinan.
+
+
+--------------------------------------------------------------------------------
+15. PLAN DE CONSTRUCCIÓN POR FASES (ORDEN DE EJECUCIÓN)
+--------------------------------------------------------------------------------
+
+FASE 0 – Entorno (cronograma 3.2, sem. 1-2)
+  Repositorio, Docker Compose (MySQL 8.4 utf8mb4), Django con settings
+  por entorno, apps vacías, DRF/JWT/CORS/filtros/spectacular, React con Vite,
+  proxy, ESLint, pytest, Jest, GitHub Actions.
+  CT: bases levantadas, migraciones sin error, /api/docs/ responde, CI en verde.
+
+FASE 1 – Modelo de datos y datos demo
+  Usuario personalizado (ANTES de la primera migración); todos los modelos de la
+  sección 7 con restricciones e índices; /admin de Django;
+  comando cargar_datos_demo: 1 admin; 3 emprendedores con perfil (uno con un
+  complejo de cabañas 2/4/6/8 personas + tinaja y desayuno; uno de canopy con
+  circuitos 200/300/500 m + arriendo de equipo; uno de camping "Camping Ribera del
+  Biobío", Santa Bárbara, $12.000 por persona/noche); políticas distintas; 2
+  viajeros; reservas en todos los estados; evaluaciones publicadas y pendientes
+  (un emprendimiento sin evaluaciones = "Nuevo en BioTour"); los 3 planes y
+  suscripciones. Contraseñas demo desde .env. Colores exactos de Figma.
+  CT: pruebas de modelos en verde (UNIQUE de disponibilidad, cálculo de totales
+  con adicionales, porcentaje de devolución por política, rangos y permanencia).
+
+FASE 2 – Autenticación, roles y T&C (3.3, RF-01, RF-19)
+  Registro con mayor de edad y T&C; login; refresh; logout; /me; cambio de
+  contraseña; bloqueo con motivo; throttling; aceptación versionada de T&C;
+  bienvenida del prestador con compromiso de calidad; páginas legales; redirección
+  por rol; 403/404.
+  CT: CP-02, CP-04, CP-06, CP-23 pasan.
+
+FASE 3 – Catálogo y búsqueda (3.4.1, RF-02, RF-03)
+  /catalogos/, /emprendimientos/ con todos los filtros sobre modalidades,
+  precio_desde, calificación, orden y paginación (sin consultas N+1). Portada y
+  Explorar con filtros en la URL; tarjeta con calificación o "Nuevo en BioTour".
+  CT: CP-01, CP-11 pasan; responsive.
+
+FASE 4 – Ficha del emprendimiento (3.4.2, RF-04, RF-10, RF-12)
+  Ficha pública sin datos privados; modalidades; adicionales compatibles;
+  disponibilidad por modalidad; cotización con desglose; política de cancelación
+  con barras; bloque de calificaciones (aún sin reseñas reales).
+  CT: CP-10, CP-21 pasan; el viajero compara modalidades y ve el total antes de
+  reservar.
+
+FASE 5 – Panel del emprendedor: ficha, modalidades, adicionales, calendario
+         (3.5.1 y 3.5.3, RF-07, RF-08, RF-11, RF-12)
+  Layout "Espacio Emprendedor"; edición directa de la ficha y política;
+  CRUD de modalidades y adicionales con compatibilidad; calendario por modalidad
+  con bloqueo/habilitación; propuestas de cambio (info, fotos, datos bancarios).
+  CT: ES-03 y ES-04; CP-05, CP-08, CP-12 pasan; precio_desde se actualiza.
+
+FASE 6 – Solicitud de reserva y estado (3.4.3, RF-05)
+  Crear solicitud con adicionales y copia de política; Mis reservas; detalle;
+  cancelar pendiente; notificación al prestador.
+  CT: ES-01 de punta a punta; CP-03, CP-09 pasan.
+
+FASE 7 – Bandeja de solicitudes, aceptación y revelación de datos (3.5.2, RF-06,
+         RF-13)
+  Aceptar (concurrencia + rechazo automático de cruzadas), rechazar; al aceptar el
+  viajero ve dirección, contacto y datos bancarios; marcar pago recibido;
+  notificaciones.
+  CT: ES-02; CP-22; prueba con hilos: de dos aceptaciones simultáneas solo una
+  queda ACEPTADA.
+
+FASE 8 – Google Calendar (RF-15)  ← requisito muy importante para BioTour
+  8.1 [DEBE] Enlace ICS por emprendimiento con reservas aceptadas y bloqueos;
+      pantalla con instrucciones y regeneración del token; probar suscripción
+      real en una cuenta de Google.
+  8.2 [PODRÍA] OAuth con Google: crear/borrar eventos al aceptar/cancelar al
+      instante; importar días ocupados (origen GOOGLE) cada 30 min.
+  CT: CP-26; una reserva aceptada aparece en Google Calendar (con el ICS, dentro
+  del tiempo de actualización de Google).
+
+FASE 9 – Cancelaciones y reembolsos (RF-14)  [DEBERÍA]
+  Simulación del porcentaje, cancelación por viajero y por prestador, liberación de
+  días, estado del reembolso, alertas.
+  CT: CP-17, CP-24, CP-25 pasan.
+
+FASE 10 – Calificaciones (RF-16, RF-17)
+  Formulario de evaluación (verificada, 30 días, una por reserva); moderación en
+  el panel admin; publicación y recálculo; reseñas en la ficha; respuesta del
+  prestador moderada; solicitud de revisión; recordatorio de evaluación.
+  CT: CP-27 a CP-31 pasan.
+
+FASE 11 – Panel de administrador completo (HU-07, HU-08, HU-09, HU-14 a HU-16)
+  11.1 Solicitudes de cambio (aprobar aplica cambios / publica fotos).
+  11.2 Emprendedores (contraseña temporal, perfil, plan inicial) y viajeros.
+  11.3 Emprendimientos, modalidades, adicionales, fotos, actividades.
+  11.4 Moderación de evaluaciones (si no se completó en la fase 10).
+  11.5 [DEBERÍA] Permanencia: notificación < 3,0 con ≥ 5, confirmar suspensión,
+       reincorporación.
+  11.6 [DEBERÍA] Planes y suscripciones: pagos manuales, gracia de 5 días,
+       suspensión por pago, "no renovar".
+  11.7 Reservas, registro de actividad, resumen con alertas, notificaciones.
+  CT: CP-06, CP-32 a CP-35 pasan; ningún endpoint de administración responde a
+  otros roles.
+
+FASE 12 – Pruebas, seguridad, rendimiento y usabilidad (4.2 a 4.5)
+  Cobertura ≥ 70 % (lógica de reservas, totales, devoluciones y permanencia cerca
+  del 100 %); Jest (Filtros, Calendario, SelectorAdicionales, ResumenTotal,
+  SelectorEstrellas, RutaProtegida); APITestCase + Newman; concurrencia; Locust
+  (50 usuarios, 95 % ≤ 3 s); checklist de seguridad; usabilidad con 5 viajeros y
+  con emprendedores (especialmente modalidades y calendario de Google);
+  compatibilidad 360/768/1366 px en Chrome y Firefox. Resultados en la planilla.
+  CT: todos los casos de la sección 17 aprobados o con ajuste registrado.
+
+FASE 13 – Extras [PODRÍA]
+  Google Places (calificación de Google separada y con atribución), correos
+  automáticos, filtro de palabras ofensivas para el moderador.
+
+FASE 14 – Cierre y despliegue (5.1 a 5.3)
+  Nginx + Gunicorn + HTTPS + cron + respaldos + monitoreo (RNF-08); README;
+  manual de uso para viajeros y emprendedores (incluye cómo agregar el calendario a
+  Google); integración con el otro grupo.
+
+Nota de planificación: los nuevos requerimientos aumentan el trabajo. Las fases
+8.1, 9 y 10 deben agregarse al cronograma de Planner (sugerencia: sem. 8-10) y
+las tareas "PODRÍA" quedan con prioridad baja.
+
+
+--------------------------------------------------------------------------------
+16. DECISIONES POR DEFECTO (CONFIRMAR CON BIOTOUR)
+--------------------------------------------------------------------------------
+
+D-01 (R-06) Edición directa del emprendedor: modalidades y adicionales (crear,
+     editar, activar/desactivar, precios, capacidad – pedido explícito de
+     BioTour), calendario, política de cancelación, horarios, incluye/no incluye,
+     restricciones, requisitos, seguridad, pausar. Requieren aprobación: nombre y
+     descripción del emprendimiento, categoría, ubicación, actividades,
+     accesibilidad, TODAS las fotos y los datos bancarios.
+D-02 Cada modalidad es una unidad reservable por día; varias unidades iguales se
+     registran como modalidades separadas.
+D-03 Los emprendimientos los crea el administrador; el emprendedor puede proponer
+     uno nuevo ("emprendimiento_nuevo"). Una ficha por emprendimiento.
+D-04 Las solicitudes pendientes no ocupan fechas; al aceptar una se rechazan las
+     cruzadas.
+D-05 (R-07) Solicitudes sin respuesta: se destacan después de 48 h y se alerta al
+     admin; no caducan solas.
+D-06 (R-08) Datos del viajero: nombre, correo, contraseña y declaración de mayoría
+     de edad; teléfono opcional.
+D-07 Solo el emprendedor acepta o rechaza; el administrador supervisa.
+D-08 Eliminación de cuentas por anonimización.
+D-09 Cancelación de reservas aceptadas dentro de la plataforma; el porcentaje es
+     informativo y el reembolso se hace por transferencia directa (BioTour no
+     maneja dinero).
+D-10 Tokens: acceso en memoria y refresco en localStorage.
+D-11 Suspensión por calificación: el sistema detecta y notifica; el administrador
+     confirma (control humano, T&C: "una vez comprobado").
+D-12 Calificación a nivel de emprendimiento (no por modalidad); el promedio usa
+     solo la calificación general de evaluaciones publicadas.
+D-13 Google Calendar: primero el enlace ICS (sin OAuth, actualización cada algunas
+     horas por parte de Google); la conexión directa por API queda como mejora.
+D-14 Las reseñas de Google se muestran aparte y nunca cuentan para la permanencia.
+D-15 Las suscripciones se registran a mano; no hay cobros automáticos.
+D-16 Horas por defecto para calcular cancelaciones: ingreso 15:00 (alojamientos)
+     y la hora_inicio de la modalidad (experiencias; 09:00 si no se indica).
+D-17 Redondeo: el promedio visible se redondea a 1 decimal (mitad hacia arriba) y
+     el rango (Excelente, Muy bueno…) usa ese valor visible; la permanencia y la
+     suspensión usan el promedio real sin redondear (T&C prestadores 16.1). Esto
+     puede mostrar "3,0" en un prestador suspendido (real 2,96): CONSULTAR a
+     BioTour si prefiere mostrar dos decimales en el panel del prestador y del
+     administrador para evitar confusión.
+
+
+--------------------------------------------------------------------------------
+17. CASOS DE PRUEBA MÍNIMOS
+--------------------------------------------------------------------------------
+
+CP-01 Buscar por comuna → solo emprendimientos PUBLICADOS de esa comuna.
+CP-02 Viajero usa una ruta del emprendedor → 403.
+CP-03 Dos solicitudes para las mismas fechas y modalidad → al aceptar una, la otra
+      queda rechazada automáticamente.
+CP-04 Login con cuenta bloqueada → rechazado, con motivo.
+CP-05 Emprendedor cambia una foto → no se publica hasta la aprobación.
+CP-06 Emprendedor creado por el admin → primer ingreso pide contraseña, T&C y
+      compromiso de calidad; luego entra a su panel.
+CP-07 Emprendedor A intenta ver/aceptar una solicitud de B → 404.
+CP-08 Bloquear un día reservado → 409.
+CP-09 Fechas pasadas, fin antes de inicio, personas fuera de capacidad o adicional
+      no compatible → 400 por campo.
+CP-10 Total: modalidad 12.000 por persona/noche, 2 personas, 2 noches + tinaja
+      15.000 POR_RESERVA + desayuno 5.000 POR_PERSONA_NOCHE → 48.000 + 15.000 +
+      20.000 = 83.000 (el total enviado por el frontend se ignora).
+CP-11 Filtro por fechas: aparece el emprendimiento si al menos una modalidad está
+      libre en el rango.
+CP-12 PATCH directo de la descripción del emprendimiento → 400.
+CP-13 Archivo que no es imagen o > 5 MB → 400.
+CP-14 6 logins fallidos en un minuto → 429.
+CP-15 Viajero bloqueado con sesión abierta → 401 en la siguiente petición.
+CP-16 Admin aprueba un cambio de descripción → la ficha muestra el nuevo texto.
+CP-17 Viajero cancela una reserva ya cancelada o rechazada → 409.
+CP-18 Logout y reutilización del refresh → 401.
+CP-19 50 usuarios concurrentes en el catálogo → 95 % ≤ 3 s.
+CP-20 4 de 5 usuarios encuentran y solicitan sin ayuda.
+CP-21 La ficha pública y una reserva PENDIENTE NO devuelven dirección exacta,
+      coordenadas, contacto ni datos bancarios.
+CP-22 Al quedar ACEPTADA, el viajero dueño sí los ve; otro viajero recibe 404.
+CP-23 Registro sin marcar mayor de edad o sin aceptar T&C → 400.
+CP-24 Política MODERADA, inicio en 3 días → cancelar da 50 %; en 6 días → 100 %;
+      en 10 horas → 0 %. Con ESTRICTA a 10 días → 50 %.
+CP-25 El prestador cambia de FLEXIBLE a ESTRICTA → una reserva aceptada antes
+      mantiene FLEXIBLE.
+CP-26 El enlace ICS contiene las reservas aceptadas y bloqueos, sin correo del
+      viajero; tras regenerar, el enlace antiguo responde 404.
+CP-27 Evaluar una reserva no finalizada, ajena, ya evaluada o con más de 30 días
+      → rechazado.
+CP-28 Evaluación sin calificación general → 400; criterios y texto opcionales.
+CP-29 Evaluación pendiente no aparece en la ficha ni cuenta en el promedio.
+CP-30 Redondeo: promedio real 4,45 → se muestra "4,5 · Excelente" (rango según el
+      valor visible), pero su permanencia es ACTIVO (valor real < 4,5). Promedio
+      real 2,96 con 5 evaluaciones → se muestra "3,0 · Bueno" y aun así cumple la
+      condición de suspensión (ver D-17).
+CP-31 Emprendimiento sin evaluaciones muestra "Nuevo en BioTour".
+CP-32 Quinta evaluación publicada deja el promedio real en 2,96 → notificación al
+      admin; con 4 evaluaciones bajo 3,0 → sin notificación de suspensión.
+CP-33 Admin confirma la suspensión → desaparece del catálogo, no recibe
+      solicitudes, conserva sus reservas aceptadas.
+CP-34 Suscripción vencida sin pago → EN_GRACIA 5 días → SUSPENDIDA_PAGO; pago
+      registrado en gracia mantiene el día de renovación. Activación el 31 →
+      siguiente vencimiento el último día del mes siguiente.
+CP-35 Moderador intenta rechazar sin motivo → 400.
+
+
+--------------------------------------------------------------------------------
+18. NUEVAS HISTORIAS Y REQUISITOS PROPUESTOS (AGREGAR AL INFORME)
+--------------------------------------------------------------------------------
+
+Historias de usuario (formato: Como… quiero… para…)
+HU-10 Viajero: evaluar mi experiencia con estrellas, criterios y texto, para
+      orientar a otros viajeros.  Criterio: solo reservas finalizadas propias,
+      30 días, una vez; se publica tras moderación.
+HU-11 Emprendedor: registrar modalidades de mi servicio y servicios adicionales en
+      una sola ficha, para ofrecer todas mis alternativas.  Criterio: crear,
+      editar, activar/desactivar sin crear otra ficha; el viajero elige modalidad
+      y adicionales y ve el total calculado.
+HU-12 Emprendedor: elegir mi política de cancelación, para proteger mi
+      planificación.  Criterio: 3 opciones; visible antes de reservar; cambios solo
+      afectan reservas nuevas.
+HU-13 Viajero: cancelar una reserva y conocer qué devolución me corresponde.
+HU-14 Emprendedor: ver mis reservas en Google Calendar, para no tener dos
+      calendarios distintos.
+HU-15 Administrador: revisar evaluaciones y respuestas antes de publicarlas, para
+      mantener un trato respetuoso.
+HU-16 Administrador: ser notificado cuando un prestador baje de 3,0 con al menos 5
+      evaluaciones, para aplicar la política de permanencia.
+HU-17 Administrador: registrar planes, suscripciones y pagos, para controlar la
+      vigencia de los prestadores.
+HU-18 Emprendedor: responder públicamente a una evaluación y pedir su revisión.
+HU-19 Viajero/Emprendedor: aceptar los términos y condiciones que me corresponden.
+
+Requisitos funcionales propuestos
+RF-10 Ficha única con modalidades (precio, capacidad, fotos, disponibilidad).
+RF-11 Servicios adicionales con tipo de cobro y compatibilidad por modalidad.
+RF-12 Política de cancelación seleccionable, visible y copiada en la reserva.
+RF-13 Revelar ubicación exacta, contacto y datos bancarios solo con reserva
+      aceptada.
+RF-14 Cancelación por viajero o prestador con porcentaje de devolución y
+      seguimiento del reembolso.
+RF-15 Exportar el calendario a Google Calendar (ICS) y, opcionalmente,
+      sincronización por API.
+RF-16 Evaluaciones verificadas con calificación general obligatoria, 5 criterios
+      opcionales y texto; promedio con un decimal, cantidad y rango; "Nuevo en
+      BioTour".
+RF-17 Moderación de evaluaciones y respuestas por BioTour antes de publicar.
+RF-18 Estados de permanencia y notificación/suspensión bajo 3,0 con ≥ 5
+      evaluaciones; reincorporación tras 30 días con seguimiento de 90 días.
+RF-19 Aceptación versionada de T&C, mayoría de edad y compromiso de calidad.
+RF-20 Registro de planes, suscripciones, gracia de 5 días y suspensión por pago.
+RF-21 [Opcional] Mostrar la calificación de Google del emprendimiento.
+
+Nuevos riesgos
+R-09 El trabajo aumenta con los nuevos requerimientos → priorización MoSCoW y
+     acuerdo con BioTour y el profesor sobre qué entra en la entrega.
+R-10 La sincronización con Google depende de un servicio externo (cuentas de
+     prueba OAuth, tiempos de actualización del ICS) → empezar por ICS.
+R-11 Los T&C son borrador sin revisión jurídica → versionado y nueva aceptación.
+R-12 Google Places requiere facturación activa en Google Cloud → queda opcional.
+
+
+--------------------------------------------------------------------------------
+19. TRAZABILIDAD (FUNCIONALIDAD → HU → RF/RNF → FASE)
+--------------------------------------------------------------------------------
+
+Registro, login, roles, T&C ........... HU-01..06, HU-19  RF-01, RF-19   Fase 2
+Búsqueda y catálogo ................... HU-01         RF-02, RF-03      Fase 3
+Ficha, modalidades, adicionales ....... HU-02, HU-11  RF-04, RF-10, RF-11 Fases 4-5
+Política de cancelación ............... HU-12         RF-12             Fases 4-5
+Solicitud de reserva y estado ......... HU-03         RF-05             Fase 6
+Calendario del emprendedor ............ HU-04         RF-07             Fase 5
+Aceptar/rechazar y revelar datos ...... HU-06         RF-06, RF-13      Fase 7
+Google Calendar ....................... HU-14         RF-15             Fase 8
+Cancelaciones y reembolsos ............ HU-13         RF-14             Fase 9
+Calificaciones y respuestas ........... HU-10, HU-18  RF-16, RF-17      Fase 10
+Edición y cambios con aprobación ...... HU-05, HU-09  RF-08, RF-09      Fases 5, 11
+Admin: cuentas ........................ HU-07, HU-08  (otro grupo)      Fase 11
+Admin: moderación y permanencia ....... HU-15, HU-16  RF-17, RF-18      Fases 10-11
+Admin: planes y suscripciones ......... HU-17         RF-20             Fase 11
+Seguridad, privacidad ................. -             RNF-01, 02, 03    Todas
+Concurrencia .......................... -             RNF-04            Fases 6-7
+Rendimiento, usabilidad, adaptabilidad  -             RNF-05, 06, 07    Fase 12
+Despliegue y disponibilidad ........... -             RNF-08            Fase 14
+
+
+--------------------------------------------------------------------------------
+20. DEFINICIÓN DE "TERMINADO"
+--------------------------------------------------------------------------------
+
+Una tarea pasa a "Completado" solo si:
+  1. Cumple el criterio de aceptación de su HU y su caso de prueba.
+  2. Tiene pruebas automatizadas en verde.
+  3. Respeta permisos por rol y por objeto, y la revelación progresiva de datos.
+  4. Se ve bien en 360, 768 y 1366 px.
+  5. Pasa flake8/ESLint y el checklist de seguridad.
+  6. Fue revisada por otro integrante en un pull request.
+  7. Los textos visibles están en español claro y sin errores.
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

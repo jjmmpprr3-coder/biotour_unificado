@@ -1,0 +1,1168 @@
+[
+ {
+  "model": "cuentas.usuario",
+  "pk": 1,
+  "fields": {
+   "last_login": "2026-12-15T01:35:49.892Z",
+   "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$d0J2RUpHUnNVWTdJZ3ViTjVtWWJtOA$ceskTcXqIugUBMyygIQdCQVk21LkgIAA0O7ZxSoY74k",
+   "nombre": "Administrador BioTour",
+   "email": "admin@biotour.cl",
+   "google_id": null,
+   "rol": "ADMINISTRADOR",
+   "correo_verificado": true,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": null,
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-11T04:53:19.098Z"
+  }
+ },
+ {
+  "model": "cuentas.usuario",
+  "pk": 2,
+  "fields": {
+   "last_login": null,
+   "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$RlR5RHhUaENhWEVDdnFkZzhvZU1oaA$ibiSn2V8zbf7DmYaGyHj+r3i/b7OrDZUP/r6lxtsCfY",
+   "nombre": "Rosario Rojas",
+   "email": "viajero1@correo.cl",
+   "google_id": null,
+   "rol": "VIAJERO",
+   "correo_verificado": true,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": "2026-12-12T01:01:25.769Z",
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-12T01:01:25.769Z"
+  }
+ },
+ {
+  "model": "cuentas.usuario",
+  "pk": 3,
+  "fields": {
+   "last_login": "2026-12-14T03:55:31.012Z",
+   "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$cDNkb01PQlJVVXhicjNkTzI3WHVZSw$GqB9B/P+7rrgolTZmLpOPA5CXTz442oN3LsknglfQKQ",
+   "nombre": "Rosa Muñoz",
+   "email": "emprendedor1@correo.cl",
+   "google_id": null,
+   "rol": "EMPRENDEDOR",
+   "correo_verificado": false,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": "2026-12-13T18:57:25Z",
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-13T19:09:06.709Z"
+  }
+ },
+ {
+  "model": "cuentas.usuario",
+  "pk": 4,
+  "fields": {
+   "last_login": null,
+   "password": "!xnoj9GB2Dv7Z1vjAz190UnGxunkxTUmBsl3bkMSA",
+   "nombre": "Marta Fuentes",
+   "email": "emprendedor3@correo.cl",
+   "google_id": null,
+   "rol": "EMPRENDEDOR",
+   "correo_verificado": false,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": "2026-12-13T21:51:57.388Z",
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-14T20:15:42.643Z"
+  }
+ },
+ {
+  "model": "cuentas.usuario",
+  "pk": 5,
+  "fields": {
+   "last_login": null,
+   "password": "!0EUHeCTIYOPBWqgkmwYWocrGxgWxgFk8AKcCjLho",
+   "nombre": "Luis Carrasco",
+   "email": "emprendedor4@correo.cl",
+   "google_id": null,
+   "rol": "EMPRENDEDOR",
+   "correo_verificado": false,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": "2026-12-14T20:48:37.324Z",
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-14T20:48:50.299Z"
+  }
+ },
+ {
+  "model": "cuentas.usuario",
+  "pk": 6,
+  "fields": {
+   "last_login": "2026-12-14T21:06:20.908Z",
+   "password": "argon2$argon2id$v=19$m=102400,t=2,p=8$cVlEcVFVcFlobEplRlpKTk1JNUlBTw$Oa7V7KJXNMAx959q/SbaT1P+Xo8DrHU+P2pbH8sKIP8",
+   "nombre": "Camila Reyes",
+   "email": "camila.viajera@correo.cl",
+   "google_id": null,
+   "rol": "VIAJERO",
+   "correo_verificado": true,
+   "idioma_preferido": "es",
+   "acepta_terminos": true,
+   "fecha_aceptacion_terminos": "2026-12-14T21:04:23.600Z",
+   "bloqueado": false,
+   "motivo_bloqueo": null,
+   "activo": true,
+   "fecha_creacion": "2026-12-14T21:04:23.600Z"
+  }
+ },
+ {
+  "model": "catalogos.comuna",
+  "pk": 1,
+  "fields": {
+   "nombre": "Antuco",
+   "sector_principal": "Volcán Antuco y Laguna del Laja",
+   "etapa": 1,
+   "activa": true
+  }
+ },
+ {
+  "model": "catalogos.comuna",
+  "pk": 2,
+  "fields": {
+   "nombre": "Alto Biobío",
+   "sector_principal": "Ralco y Lonquimay",
+   "etapa": 1,
+   "activa": true
+  }
+ },
+ {
+  "model": "catalogos.comuna",
+  "pk": 3,
+  "fields": {
+   "nombre": "Santa Bárbara",
+   "sector_principal": "Río Biobío",
+   "etapa": 1,
+   "activa": true
+  }
+ },
+ {
+  "model": "catalogos.comuna",
+  "pk": 4,
+  "fields": {
+   "nombre": "Los Ángeles",
+   "sector_principal": "Salto del Laja",
+   "etapa": 1,
+   "activa": true
+  }
+ },
+ {
+  "model": "catalogos.comuna",
+  "pk": 5,
+  "fields": {
+   "nombre": "Quilleco",
+   "sector_principal": "Canteras",
+   "etapa": 1,
+   "activa": true
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 1,
+  "fields": {
+   "nombre": "Hospedaje",
+   "icono": "cama"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 2,
+  "fields": {
+   "nombre": "Gastronomía",
+   "icono": "cubiertos"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 3,
+  "fields": {
+   "nombre": "Lugares imperdibles",
+   "icono": "montana"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 4,
+  "fields": {
+   "nombre": "Eventos y ferias",
+   "icono": "calendario"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 5,
+  "fields": {
+   "nombre": "Emprendimientos locales",
+   "icono": "tienda"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 6,
+  "fields": {
+   "nombre": "Servicios turísticos",
+   "icono": "brujula"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 1,
+  "fields": {
+   "nombre": "Naturaleza"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 2,
+  "fields": {
+   "nombre": "Aventura"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 3,
+  "fields": {
+   "nombre": "Gastronomía"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 4,
+  "fields": {
+   "nombre": "Cultura local"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 5,
+  "fields": {
+   "nombre": "Vida de campo"
+  }
+ },
+ {
+  "model": "catalogos.interes",
+  "pk": 6,
+  "fields": {
+   "nombre": "Fotografía"
+  }
+ },
+ {
+  "model": "catalogos.politicacancelacion",
+  "pk": 1,
+  "fields": {
+   "nombre": "Flexible",
+   "descripcion": "Mayor flexibilidad para el viajero, favoreciendo la confianza y la decisión de reserva."
+  }
+ },
+ {
+  "model": "catalogos.politicacancelacion",
+  "pk": 2,
+  "fields": {
+   "nombre": "Moderada",
+   "descripcion": "Equilibrio entre la flexibilidad del viajero y la planificación del prestador turístico."
+  }
+ },
+ {
+  "model": "catalogos.politicacancelacion",
+  "pk": 3,
+  "fields": {
+   "nombre": "Estricta",
+   "descripcion": "Mayor protección para el prestador turístico frente a cancelaciones cercanas a la fecha reservada."
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 1,
+  "fields": {
+   "politica": 1,
+   "horas_antes": 24,
+   "porcentaje_reembolso": 100
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 2,
+  "fields": {
+   "politica": 1,
+   "horas_antes": 0,
+   "porcentaje_reembolso": 0
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 3,
+  "fields": {
+   "politica": 2,
+   "horas_antes": 120,
+   "porcentaje_reembolso": 100
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 4,
+  "fields": {
+   "politica": 2,
+   "horas_antes": 24,
+   "porcentaje_reembolso": 50
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 5,
+  "fields": {
+   "politica": 2,
+   "horas_antes": 0,
+   "porcentaje_reembolso": 0
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 6,
+  "fields": {
+   "politica": 3,
+   "horas_antes": 336,
+   "porcentaje_reembolso": 100
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 7,
+  "fields": {
+   "politica": 3,
+   "horas_antes": 168,
+   "porcentaje_reembolso": 50
+  }
+ },
+ {
+  "model": "catalogos.tramocancelacion",
+  "pk": 8,
+  "fields": {
+   "politica": 3,
+   "horas_antes": 0,
+   "porcentaje_reembolso": 0
+  }
+ },
+ {
+  "model": "afiliacion.plan",
+  "pk": 1,
+  "fields": {
+   "codigo": "P1",
+   "nombre": "Presencia Digital",
+   "precio_mensual": 24990,
+   "dias_prueba": 15,
+   "descripcion": "Perfil completo, gestión de reservas y mayor visibilidad. Sin costo de comisión.",
+   "activo": true
+  }
+ },
+ {
+  "model": "afiliacion.plan",
+  "pk": 2,
+  "fields": {
+   "codigo": "P2",
+   "nombre": "Impulso BioTour",
+   "precio_mensual": 119990,
+   "dias_prueba": 15,
+   "descripcion": "Todo lo del Plan 1 más un video mensual de difusión en las redes de BioTour.",
+   "activo": true
+  }
+ },
+ {
+  "model": "afiliacion.plan",
+  "pk": 3,
+  "fields": {
+   "codigo": "P3",
+   "nombre": "BioTour a tu Medida",
+   "precio_mensual": null,
+   "dias_prueba": 15,
+   "descripcion": "Solución personalizada que se conversa con BioTour.",
+   "activo": true
+  }
+ },
+ {
+  "model": "afiliacion.solicitudafiliacion",
+  "pk": 1,
+  "fields": {
+   "comuna": 1,
+   "categoria": 1,
+   "plan": 1,
+   "admin_revisor": [
+    "admin@biotour.cl"
+   ],
+   "situacion_tributaria": "CON_INICIO",
+   "tipo_persona": "EMPRESA",
+   "rut_solicitante": "12.345.678-5",
+   "nombre_responsable": "Rosa Muñoz",
+   "nombre_emprendimiento": "Refugio Volcán Antuco",
+   "telefono_privado": "+56 9 1234 5678",
+   "whatsapp": "+56 9 1234 5678",
+   "email_contacto": "emprendedor1@correo.cl",
+   "direccion_exacta": "Camino Antuco km 34",
+   "registro_sernatur": null,
+   "descripcion_propuesta": "Cabañas al pie del volcán",
+   "acepta_terminos": true,
+   "acepta_compromiso_calidad": true,
+   "estado": "APROBADA",
+   "modalidad_aprobada": "FORMAL",
+   "motivo_resolucion": "",
+   "campos_observados": [],
+   "fecha_postulacion": "2026-12-13T18:57:25Z",
+   "fecha_resolucion": "2026-12-13T19:09:06.706Z"
+  }
+ },
+ {
+  "model": "afiliacion.solicitudafiliacion",
+  "pk": 2,
+  "fields": {
+   "comuna": 1,
+   "categoria": 1,
+   "plan": 1,
+   "admin_revisor": [
+    "admin@biotour.cl"
+   ],
+   "situacion_tributaria": "SIN_INICIO",
+   "tipo_persona": "NATURAL",
+   "rut_solicitante": "12.345.678-5",
+   "nombre_responsable": "Pedro Sandoval",
+   "nombre_emprendimiento": "Cabañas Río Laja",
+   "telefono_privado": "+56 9 8765 4321",
+   "whatsapp": "+56 9 1234 5678",
+   "email_contacto": "emprendedor2@correo.cl",
+   "direccion_exacta": "Camino a Laguna del Laja km 12",
+   "registro_sernatur": null,
+   "descripcion_propuesta": "Cabañas familiares a orillas del río Laja",
+   "acepta_terminos": true,
+   "acepta_compromiso_calidad": true,
+   "estado": "RECHAZADA",
+   "modalidad_aprobada": null,
+   "motivo_resolucion": "Las fotografías no corresponden al emprendimiento declarado",
+   "campos_observados": [],
+   "fecha_postulacion": "2026-12-13T19:21:28Z",
+   "fecha_resolucion": "2026-12-14T20:16:05.079Z"
+  }
+ },
+ {
+  "model": "afiliacion.solicitudafiliacion",
+  "pk": 3,
+  "fields": {
+   "comuna": 3,
+   "categoria": 1,
+   "plan": 1,
+   "admin_revisor": [
+    "admin@biotour.cl"
+   ],
+   "situacion_tributaria": "CON_INICIO",
+   "tipo_persona": "NATURAL",
+   "rut_solicitante": "15.432.876-9",
+   "nombre_responsable": "Marta Fuentes",
+   "nombre_emprendimiento": "Hostal Las Araucarias",
+   "telefono_privado": "+56 9 7654 3210",
+   "whatsapp": "+56 9 7654 3210",
+   "email_contacto": "emprendedor3@correo.cl",
+   "direccion_exacta": "Calle Los Robles 345, Santa Bárbara",
+   "registro_sernatur": null,
+   "descripcion_propuesta": "Hostal familiar con 6 habitaciones y desayuno casero, a pasos del río Biobío.",
+   "acepta_terminos": true,
+   "acepta_compromiso_calidad": true,
+   "estado": "APROBADA",
+   "modalidad_aprobada": "FORMAL",
+   "motivo_resolucion": null,
+   "campos_observados": [],
+   "fecha_postulacion": "2026-12-13T21:51:57.388Z",
+   "fecha_resolucion": "2026-12-14T20:15:42.638Z"
+  }
+ },
+ {
+  "model": "afiliacion.solicitudafiliacion",
+  "pk": 4,
+  "fields": {
+   "comuna": 1,
+   "categoria": 6,
+   "plan": 3,
+   "admin_revisor": [
+    "admin@biotour.cl"
+   ],
+   "situacion_tributaria": "SIN_INICIO",
+   "tipo_persona": "NATURAL",
+   "rut_solicitante": "17.345.678-6",
+   "nombre_responsable": "Luis Carrasco",
+   "nombre_emprendimiento": "Cabalgatas Los Robles",
+   "telefono_privado": "+56 9 8123 4567",
+   "whatsapp": "+56 9 8123 4567",
+   "email_contacto": "emprendedor4@correo.cl",
+   "direccion_exacta": "Camino a Los Barros km 8, Antuco",
+   "registro_sernatur": null,
+   "descripcion_propuesta": "Cabalgatas guiadas por senderos del valle de Antuco, con vista al volcán.",
+   "acepta_terminos": true,
+   "acepta_compromiso_calidad": true,
+   "estado": "APROBADA",
+   "modalidad_aprobada": "INFORMAL",
+   "motivo_resolucion": null,
+   "campos_observados": [],
+   "fecha_postulacion": "2026-12-14T20:48:37.324Z",
+   "fecha_resolucion": "2026-12-14T20:48:50.297Z"
+  }
+ },
+ {
+  "model": "afiliacion.enlacecorreccion",
+  "pk": 1,
+  "fields": {
+   "solicitud": 2,
+   "token": "3637ffb4-8b94-48a0-8ec5-a1f194f668a6",
+   "usado": true,
+   "desactivado": false,
+   "fecha_creacion": "2026-12-13T19:25:28.854Z",
+   "fecha_uso": "2026-12-13T19:29:41.667Z"
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimiento",
+  "pk": 1,
+  "fields": {
+   "solicitud": 1,
+   "emprendedor": [
+    "emprendedor1@correo.cl"
+   ],
+   "comuna": 1,
+   "categoria": 1,
+   "nombre": "Refugio Volcán Antuco",
+   "descripcion": "Cabañas al pie del volcán",
+   "sector": null,
+   "latitud_aprox": null,
+   "longitud_aprox": null,
+   "tipo_formalizacion": "FORMAL",
+   "estado": "PUBLICADO",
+   "destacado": true,
+   "es_ejemplo": false,
+   "calificacion_promedio": "2.0",
+   "total_resenas": 5,
+   "fecha_publicacion": "2026-12-13T19:09:06Z"
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimiento",
+  "pk": 2,
+  "fields": {
+   "solicitud": 3,
+   "emprendedor": [
+    "emprendedor3@correo.cl"
+   ],
+   "comuna": 3,
+   "categoria": 1,
+   "nombre": "Hostal Las Araucarias",
+   "descripcion": "Hostal familiar con 6 habitaciones y desayuno casero, a pasos del río Biobío.",
+   "sector": null,
+   "latitud_aprox": null,
+   "longitud_aprox": null,
+   "tipo_formalizacion": "FORMAL",
+   "estado": "PUBLICADO",
+   "destacado": false,
+   "es_ejemplo": false,
+   "calificacion_promedio": null,
+   "total_resenas": 0,
+   "fecha_publicacion": "2026-12-14T20:15:42.638Z"
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimiento",
+  "pk": 3,
+  "fields": {
+   "solicitud": 4,
+   "emprendedor": [
+    "emprendedor4@correo.cl"
+   ],
+   "comuna": 1,
+   "categoria": 6,
+   "nombre": "Cabalgatas Los Robles",
+   "descripcion": "Cabalgatas guiadas por senderos del valle de Antuco, con vista al volcán.",
+   "sector": null,
+   "latitud_aprox": null,
+   "longitud_aprox": null,
+   "tipo_formalizacion": "INFORMAL",
+   "estado": "PUBLICADO",
+   "destacado": false,
+   "es_ejemplo": false,
+   "calificacion_promedio": null,
+   "total_resenas": 0,
+   "fecha_publicacion": "2026-12-14T20:48:50.297Z"
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimientoformal",
+  "pk": 1,
+  "fields": {
+   "tipo_persona": "EMPRESA",
+   "rut": "12345678-5",
+   "razon_social": null,
+   "inicio_actividades_verificado": true,
+   "fecha_verificacion": "2026-12-13T19:09:06.706Z",
+   "admin_verificador": [
+    "admin@biotour.cl"
+   ],
+   "registro_sernatur": null,
+   "politica": null,
+   "condiciones": null
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimientoformal",
+  "pk": 2,
+  "fields": {
+   "tipo_persona": "NATURAL",
+   "rut": "15432876-9",
+   "razon_social": null,
+   "inicio_actividades_verificado": true,
+   "fecha_verificacion": "2026-12-14T20:15:42.638Z",
+   "admin_verificador": [
+    "admin@biotour.cl"
+   ],
+   "registro_sernatur": null,
+   "politica": null,
+   "condiciones": null
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimientoinformal",
+  "pk": 3,
+  "fields": {
+   "whatsapp": "+56 9 8123 4567",
+   "estado_formalizacion": "PENDIENTE",
+   "fecha_limite_formalizacion": "2027-06-12"
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimientointeres",
+  "pk": 1,
+  "fields": {
+   "emprendimiento": 1,
+   "interes": 1
+  }
+ },
+ {
+  "model": "emprendimientos.emprendimientointeres",
+  "pk": 2,
+  "fields": {
+   "emprendimiento": 1,
+   "interes": 2
+  }
+ },
+ {
+  "model": "membresias.suscripcion",
+  "pk": 1,
+  "fields": {
+   "emprendimiento": 1,
+   "plan": 1,
+   "precio_acordado": null,
+   "estado": "ACTIVA",
+   "fecha_inicio_prueba": "2026-12-13",
+   "fecha_fin_prueba": "2026-12-28",
+   "fecha_activacion": "2026-12-13",
+   "proximo_vencimiento": "2027-01-28",
+   "id_suscripcion_pasarela": null,
+   "fecha_baja": null,
+   "motivo_baja": null,
+   "admin_baja": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "membresias.suscripcion",
+  "pk": 2,
+  "fields": {
+   "emprendimiento": 2,
+   "plan": 1,
+   "precio_acordado": null,
+   "estado": "EN_PRUEBA",
+   "fecha_inicio_prueba": "2026-12-14",
+   "fecha_fin_prueba": "2026-12-29",
+   "fecha_activacion": null,
+   "proximo_vencimiento": null,
+   "id_suscripcion_pasarela": null,
+   "fecha_baja": null,
+   "motivo_baja": null,
+   "admin_baja": null
+  }
+ },
+ {
+  "model": "membresias.suscripcion",
+  "pk": 3,
+  "fields": {
+   "emprendimiento": 3,
+   "plan": 3,
+   "precio_acordado": null,
+   "estado": "EN_PRUEBA",
+   "fecha_inicio_prueba": "2026-12-14",
+   "fecha_fin_prueba": "2026-12-29",
+   "fecha_activacion": null,
+   "proximo_vencimiento": null,
+   "id_suscripcion_pasarela": null,
+   "fecha_baja": null,
+   "motivo_baja": null,
+   "admin_baja": null
+  }
+ },
+ {
+  "model": "membresias.pagomembresia",
+  "pk": 1,
+  "fields": {
+   "suscripcion": 1,
+   "plan": 1,
+   "tipo": "NUEVA",
+   "periodo": "2026-12-01",
+   "monto": 24990,
+   "pasarela": "SIMULADA",
+   "id_transaccion_pasarela": "SIM-939edcf8a286",
+   "estado": "APROBADO",
+   "fecha_pago": "2026-12-14T02:55:50.999Z"
+  }
+ },
+ {
+  "model": "contenido.contenidoportal",
+  "pk": 1,
+  "fields": {
+   "seccion": "PORTADA",
+   "tipo": "FOTO",
+   "archivo": "portal/2026/12/760165c9c8f24150a7a1726a45c50673.png",
+   "titulo": "Volcán Antuco",
+   "activo": true,
+   "orden": 0
+  }
+ },
+ {
+  "model": "contenido.evento",
+  "pk": 1,
+  "fields": {
+   "comuna": 1,
+   "titulo": "Feria costumbrista de Antuco",
+   "descripcion": "Comidas típicas, artesanía local y música en vivo en la plaza de Antuco.",
+   "fecha_inicio": "2026-12-27",
+   "fecha_fin": "2026-12-28",
+   "publicado": true
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 1,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-1",
+   "nombre_viajero": "Camila Torres",
+   "calificacion": 5,
+   "comentario": "Cabaña limpia y muy buena atención. Volveremos.",
+   "estado": "PUBLICADA",
+   "motivo_rechazo": null,
+   "fecha_recepcion": "2026-12-14T04:22:58.181Z",
+   "fecha_moderacion": "2026-12-14T04:53:17.955Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 2,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-11",
+   "nombre_viajero": "Jorge Muñoz",
+   "calificacion": 1,
+   "comentario": "La cabaña estaba sucia y nadie nos recibió al llegar.",
+   "estado": "PUBLICADA",
+   "motivo_rechazo": null,
+   "fecha_recepcion": "2026-12-14T04:23:09.834Z",
+   "fecha_moderacion": "2026-12-14T19:38:31.709Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 3,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-12",
+   "nombre_viajero": "Valentina Soto",
+   "calificacion": 2,
+   "comentario": "No había agua caliente y el desayuno no era lo ofrecido.",
+   "estado": "PUBLICADA",
+   "motivo_rechazo": null,
+   "fecha_recepcion": "2026-12-14T04:23:09.863Z",
+   "fecha_moderacion": "2026-12-14T19:38:21.249Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 4,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-13",
+   "nombre_viajero": "Matías Pérez",
+   "calificacion": 1,
+   "comentario": "Cancelaron nuestra actividad sin aviso y no respondieron.",
+   "estado": "PUBLICADA",
+   "motivo_rechazo": null,
+   "fecha_recepcion": "2026-12-14T04:23:09.890Z",
+   "fecha_moderacion": "2026-12-14T19:38:11.658Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 5,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-20",
+   "nombre_viajero": "Usuario anónimo",
+   "calificacion": 3,
+   "comentario": "Pésimos, unos ladrones. Escríbanme al +56 9 1234 5678 y les cuento todo.",
+   "estado": "RECHAZADA",
+   "motivo_rechazo": "Lenguaje ofensivo y datos personales (número de teléfono)",
+   "fecha_recepcion": "2026-12-14T04:52:40.859Z",
+   "fecha_moderacion": "2026-12-14T04:53:02.078Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.resena",
+  "pk": 6,
+  "fields": {
+   "emprendimiento": 1,
+   "id_reserva_externa": "RES-178171-14",
+   "nombre_viajero": "Daniela Rojas",
+   "calificacion": 1,
+   "comentario": "Nos cobraron un servicio que no se entregó y nadie respondió los mensajes.",
+   "estado": "PUBLICADA",
+   "motivo_rechazo": null,
+   "fecha_recepcion": "2026-12-14T19:39:03.682Z",
+   "fecha_moderacion": "2026-12-14T19:39:16.165Z",
+   "admin_moderador": [
+    "admin@biotour.cl"
+   ]
+  }
+ },
+ {
+  "model": "calidad.seguimientocalidad",
+  "pk": 1,
+  "fields": {
+   "emprendimiento": 1,
+   "calificacion_detectada": "2.0",
+   "fecha_inicio": "2026-12-14",
+   "fecha_limite": "2027-01-13",
+   "estado": "EN_SEGUIMIENTO",
+   "observacion": null
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 1,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-13T22:12:10.148Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 2,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T04:53:29.130Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 3,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T06:03:19.311Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 4,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T19:38:48.658Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 5,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T20:10:21.103Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 6,
+  "fields": {
+   "emprendimiento": 2,
+   "comuna": 3,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T20:26:35.078Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 7,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T20:49:03.745Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 8,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T20:49:27.927Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 9,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T21:04:00.536Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 10,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T21:05:34.872Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 11,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-14T21:06:20.970Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 12,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-15T01:35:28.303Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 13,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-15T01:37:25.894Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 14,
+  "fields": {
+   "emprendimiento": 3,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-15T01:37:39.449Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrovisita",
+  "pk": 15,
+  "fields": {
+   "emprendimiento": 1,
+   "comuna": 1,
+   "idioma": "es",
+   "fecha_hora": "2026-12-15T02:44:52.812Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 1,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [
+    "Aventura",
+    "Naturaleza"
+   ],
+   "presupuesto_max": 60000,
+   "personas": 3,
+   "cantidad_resultados": 0,
+   "fecha_hora": "2026-12-13T21:50:27.530Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 2,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [
+    "Aventura",
+    "Naturaleza"
+   ],
+   "presupuesto_max": 60000,
+   "personas": 3,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-13T22:11:01.786Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 3,
+  "fields": {
+   "comuna": 1,
+   "categoria": 1,
+   "intereses": [],
+   "presupuesto_max": null,
+   "personas": null,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-13T22:12:12.989Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 4,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [
+    "Naturaleza"
+   ],
+   "presupuesto_max": null,
+   "personas": 2,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-14T02:54:51.411Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 5,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [
+    "Naturaleza"
+   ],
+   "presupuesto_max": null,
+   "personas": 2,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-14T02:55:05.242Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 6,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [
+    "Naturaleza"
+   ],
+   "presupuesto_max": null,
+   "personas": 2,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-14T02:55:13.893Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 7,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [],
+   "presupuesto_max": null,
+   "personas": null,
+   "cantidad_resultados": 0,
+   "fecha_hora": "2026-12-14T20:06:47.980Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 8,
+  "fields": {
+   "comuna": 3,
+   "categoria": null,
+   "intereses": [],
+   "presupuesto_max": null,
+   "personas": null,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-14T20:26:06.595Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 9,
+  "fields": {
+   "comuna": null,
+   "categoria": null,
+   "intereses": [],
+   "presupuesto_max": null,
+   "personas": null,
+   "cantidad_resultados": 0,
+   "fecha_hora": "2026-12-14T20:26:18.565Z"
+  }
+ },
+ {
+  "model": "estadisticas.registrobusqueda",
+  "pk": 10,
+  "fields": {
+   "comuna": 3,
+   "categoria": null,
+   "intereses": [],
+   "presupuesto_max": null,
+   "personas": null,
+   "cantidad_resultados": 1,
+   "fecha_hora": "2026-12-14T20:26:34.032Z"
+  }
+ }
+]

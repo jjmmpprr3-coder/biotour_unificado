@@ -1,0 +1,71 @@
+A continuación adjunto información que estaba pendiente por hacerles llegar a los alumnos.
+
+1.- Enviarles un ejemplo de los planes que se ofrecerían a los emprendedores turísticos. (Los valores son solo un ejemplo, están sujeto a los costos fijos de la plataforma)
+
+
+
+2.- Política de cancelación. 
+
+Aquí trabajé 3 opciones, para que el emprendedor elija con cual desea trabajar. Esto debe estar en la ficha del emprendedor. Puede también cambiar de política a lo largo del tiempo si desea, cambiando solo la opción. Esta información debe estar disponible para los viajeros, incluso antes de que reserven el alojamiento o la experiencia.
+
+
+
+
+3.- Si existe la posibilidad de que me notifique la plataforma cuando un emprendedor turístico baje de 3 estrellas, ya que se cancelará su suscripción a la plataforma, y debe tener un mínimo de 5 calificaciones.
+
+4.- Que los comentarios de los viajeros, junto a su calificación puedan pasar por un filtro antes de ser publicado. Este filtro lo revisa Biotour.
+
+5.- Que se puedan vincular los comentarios de google y calificación que allí hay, vincularla, agregarla a la plataforma, como un extra.
+
+6.- Que se pueda vincular el calendario de reservas de la plataforma con el calendario de google. Esto es un requisito sumamente importante por parte de los emprendedores.
+
+7.- Visualizamos un sistema de calificación de la siguiente manera.
+
+7.1 Primero que evalúen de forma general la experiencia/alojamiento. 
+
+
+7.2 Después que respondan los criterios específicos.
+
+
+
+7.3 Después que quede un espacio para texto para que cuente su experiencia.
+
+De esta manera, la forma de evaluar se vería así.
+
+
+
+Así sería el rango de calificación.
+
+
+
+Así se vería públicamente. Y también importante que los nuevos emprendimientos que no tengan calificación debe decir sin calificación porque es nuevi en BioTour.
+
+
+8.- Términos y condiciones para viajeros y para emprendedores turísticos. Se adjuntan estos documentos.
+
+8.1. Y en este punto, podríamos agregar este aviso al emprendedor turístico.
+
+
+
+9.- Configuración de servicios, modalidades y adicionales por emprendimiento turístico
+Es importante que la plataforma permita a cada emprendedor turístico registrar diferentes modalidades de un mismo servicio dentro de la ficha de su emprendimiento, asignando a cada una sus propias características, precios, capacidad, fotografías y disponibilidad.
+Por ejemplo:
+	•	Alojamientos: un complejo turístico podrá registrar cabañas para 2, 4, 6 y 8 personas, cada una con sus respectivas características, tarifas y calendario de disponibilidad.
+	•	Experiencias turísticas: un emprendimiento de canopy podrá ofrecer circuitos de 200, 300 y 500 metros, cada uno con diferentes características, duración y valores.
+	•	Servicios adicionales: el emprendedor podrá incorporar servicios complementarios, tales como tinaja, desayuno, alimentación, traslados, arriendo de equipamiento u otros, indicando sus respectivos valores y las modalidades con las que son compatibles.
+Al ingresar a la ficha del emprendimiento, el viajero deberá poder visualizar las distintas alternativas, seleccionar la modalidad que desea reservar y agregar opcionalmente los servicios complementarios disponibles.
+El sistema deberá calcular automáticamente el valor total de la reserva de acuerdo con las opciones seleccionadas.
+Asimismo, es fundamental que el emprendedor pueda crear, editar, activar o desactivar estas modalidades y servicios adicionales de manera autónoma desde su panel de administración, sin necesidad de generar una nueva ficha de emprendimiento para cada servicio.
+El objetivo es que cada emprendimiento cuente con una única ficha comercial, dentro de la cual pueda administrar y comercializar sus diferentes alternativas de servicios turísticos.
+
+ 
+Quedo atenta a cualquier consulta o comentario. 
+
+Desde ya muchas gracias.
+
+
+--
+Catalina Carrasco
+Directora Ejecutiva | BioTour
+Región del Biobío
+

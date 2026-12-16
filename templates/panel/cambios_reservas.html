@@ -1,0 +1,47 @@
+{% extends 'panel/base_panel.html' %}
+{% block titulo %}Cambios de fichas{% endblock %}
+{% block panel %}
+<h1>Cambios propuestos por emprendedores</h1>
+<p>{{ pendientes }} propuesta{{ pendientes|pluralize }} en revisión. Al aprobar, el cambio se aplica de inmediato en la ficha publicada.</p>
+
+<form method="get" class="filtros">
+  <label for="f-estado">Estado</label>
+  <select id="f-estado" name="estado" onchange="this.form.submit()">
+    {% for valor, nombre in estados %}<option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <noscript><button class="boton" type="submit">Ver</button></noscript>
+</form>
+
+{% for s, cambios in filas %}
+  <article class="tarjeta">
+    <p><strong>{{ s.get_tipo_display }}</strong> · {{ s.emprendimiento.nombre|default:s.emprendedor.nombre }}
+       · <span class="nota">{{ s.creado_en|date:"d-m-Y H:i" }}</span></p>
+    {% if s.foto_url %}<p><img src="{{ s.foto_url }}" alt="Foto propuesta" style="max-width:320px;border-radius:12px"></p>{% endif %}
+    <div class="tabla-contenedor"><table class="tabla" style="min-width:0">
+      <thead><tr><th>Dato</th><th>Actual</th><th>Propuesto</th></tr></thead>
+      <tbody>{% for campo, actual, nuevo in cambios %}<tr><td>{{ campo }}</td><td>{{ actual|default:"—" }}</td><td>{{ nuevo|default:"—" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% if s.comentario_emprendedor %}<p class="nota">Comentario del emprendedor: {{ s.comentario_emprendedor }}</p>{% endif %}
+    {% if s.estado == 'PENDIENTE' %}
+      <div class="acciones">
+        <form method="post" action="{% url 'integracion:cambio_resolver' s.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="aprobar">
+          <label for="ca-{{ s.pk }}">Comentario (opcional)</label>
+          <input id="ca-{{ s.pk }}" name="comentario">
+          <button class="boton" type="submit">Aprobar y aplicar</button>
+        </form>
+        <form method="post" action="{% url 'integracion:cambio_resolver' s.pk %}">
+          {% csrf_token %}<input type="hidden" name="accion" value="rechazar">
+          <label for="cr-{{ s.pk }}">Motivo del rechazo</label>
+          <input id="cr-{{ s.pk }}" name="comentario" required minlength="5">
+          <button class="boton peligro" type="submit">Rechazar</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="nota">{{ s.get_estado_display }}{% if s.revisado_por %} por {{ s.revisado_por.nombre }}{% endif %}{% if s.comentario_admin %} · {{ s.comentario_admin }}{% endif %}</p>
+    {% endif %}
+  </article>
+{% empty %}
+  <p>No hay propuestas en este estado.</p>
+{% endfor %}
+{% endblock %}

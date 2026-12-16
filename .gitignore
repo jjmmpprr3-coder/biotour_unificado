@@ -1,0 +1,22 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+staticfiles/
+media/
+logs/*.log
+frontend/node_modules/
+frontend/dist/
+.coverage
+htmlcov/
+
+# Archivos locales que no van al repositorio
+.env*
+!.env.example
+respaldo_antes_mejora/
+fotos_nube.zip
+descargar_fotos_nube.py
+MEJORA_FINAL_BioTour*.py
+*.sql.bak
+respaldo_biotour.sql

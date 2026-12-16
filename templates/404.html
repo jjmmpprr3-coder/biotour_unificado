@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block titulo %}{% translate "Página no encontrada" %}{% endblock %}
+{% block contenido %}
+<section class="tarjeta angosta" style="text-align:center;max-width:620px;margin:3rem auto">
+  <p style="font-size:3.5rem;margin:0;color:var(--bosque);font-weight:700">404</p>
+  <h1>{% translate "No encontramos esta página" %}</h1>
+  <p>{% translate "Puede que el enlace esté incompleto o que el emprendimiento ya no esté publicado." %}</p>
+  <p><a class="boton" href="{% url 'portal:inicio' %}">{% translate "Volver al inicio" %}</a>
+     <a class="boton secundario" href="{% url 'emprendimientos:buscar' %}">{% translate "Explorar el Biobío" %}</a></p>
+</section>
+{% endblock %}

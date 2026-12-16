@@ -1,0 +1,39 @@
+import { useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router";
+import Alerta from "../../components/comunes/Alerta";
+import useAuth from "../../hooks/useAuth";
+import { aceptarTerminos } from "../../services/authService";
+import { mensajeError } from "../../utils/formato";
+
+/** Se muestra cuando cambia la versión de los T&C (sección 3.3). */
+export default function AceptarTerminos() {
+  const { usuario, setUsuario } = useAuth();
+  const navigate = useNavigate();
+  const [acepta, setAcepta] = useState(false);
+  const [error, setError] = useState(null);
+  if (!usuario) return <Navigate to="/login" replace />;
+
+  async function enviar() {
+    try {
+      setUsuario(await aceptarTerminos("viajero", usuario.terminos_version_vigente));
+      navigate("/perfil", { replace: true });
+    } catch (err) {
+      setError(mensajeError(err));
+    }
+  }
+
+  return (
+    <main className="container py-5" style={{ maxWidth: 560 }}>
+      <h1>Actualizamos nuestros términos</h1>
+      <p>Para seguir usando BioTour debes revisar y aceptar la versión {usuario.terminos_version_vigente}.</p>
+      <Alerta>{error}</Alerta>
+      <div className="form-check mb-3">
+        <input id="acepta" type="checkbox" className="form-check-input" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} />
+        <label htmlFor="acepta" className="form-check-label">
+          Acepto los <Link to="/terminos/viajeros" target="_blank">Términos y condiciones para viajeros</Link>.
+        </label>
+      </div>
+      <button type="button" className="btn btn-primary" disabled={!acepta} onClick={enviar}>Continuar</button>
+    </main>
+  );
+}

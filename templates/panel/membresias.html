@@ -1,0 +1,103 @@
+{% extends 'panel/base_panel.html' %}
+{% load biotour %}
+{% block titulo %}Membresías e ingresos{% endblock %}
+{% block panel %}
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .kpi { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 1.25rem; box-shadow: 0 8px 24px rgba(34, 48, 31, .05); }
+  .kpi .valor { font-size: 1.8rem; font-weight: 700; color: var(--bosque); overflow-wrap: anywhere; }
+  .kpi .rotulo { color: var(--suave); }
+  .tabla-contenedor { margin-bottom: 1rem; }
+  .resumen-estados { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; list-style: none; }
+  .resumen-estados li { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; border: 1px solid var(--linea); border-radius: 12px; }
+  .filtros-pagos { background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 1rem; }
+  .filtros-pagos > div { display: flex; flex-direction: column; gap: .3rem; }
+  .filtros-pagos .botones-filtro { flex-direction: row; gap: .6rem; align-items: end; }
+  .kpis-filtro .valor { font-size: 1.5rem; }
+  .tabla-pagos { font-size: .86rem; min-width: 0; }
+  .tabla-pagos th, .tabla-pagos td { padding: .6rem .55rem; }
+  .tabla-pagos .nw { white-space: nowrap; }
+  @media (max-width: 540px) { .kpis { grid-template-columns: 1fr; } }
+</style>
+<h1>Membresías e ingresos</h1>
+<p class="nota">Ingresos de BioTour por membresías. Las ventas y reservas de cada emprendedor son privadas y no se muestran aquí.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="valor">{{ ingresos_mes|clp }}</div><div class="rotulo">Ingresos de este mes</div></div>
+  <div class="kpi"><div class="valor">{{ ingreso_mensual_recurrente|clp }}</div><div class="rotulo">Ingreso mensual recurrente</div></div>
+  <div class="kpi"><div class="valor">{{ ingresos_total|clp }}</div><div class="rotulo">Ingresos acumulados</div></div>
+</div>
+
+<div class="bloques acciones">
+  <section class="tarjeta">
+    <h2>Suscripciones por estado</h2>
+    <ul class="resumen-estados">
+      {% for nombre, total in por_estado %}
+        <li><span class="etiqueta {% if nombre == 'En prueba gratis' %}estado-prueba{% elif nombre == 'Activa' %}estado-activa{% elif nombre == 'Vencida (pago pendiente)' %}estado-vencida{% endif %}">{{ nombre }}</span><strong>{{ total }}</strong></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="tarjeta">
+    <h2>Pruebas que terminan en 7 días</h2>
+    <ul>{% for s in por_vencer %}<li>{{ s.emprendimiento.nombre }} · {{ s.plan }} · {{ s.fecha_fin_prueba|date:"d-m-Y" }}</li>{% empty %}<li class="nota">Ninguna.</li>{% endfor %}</ul>
+    <h2>Con pago pendiente</h2>
+    <ul>{% for s in vencidas %}<li>{{ s.emprendimiento.nombre }} · {{ s.plan }} · <a href="{% url 'gestion:detalle' s.emprendimiento.pk %}">Gestionar</a></li>{% empty %}<li class="nota">Ninguna.</li>{% endfor %}</ul>
+  </section>
+</div>
+
+<h2 id="pagos">Pagos de membresías</h2>
+<p class="nota">Filtra por día, semana, mes o un rango de fechas y descarga el resultado en Excel. Incluye los pagos en línea y los pagos de plan que registra BioTour.</p>
+<form method="get" action="#pagos" class="filtros filtros-pagos" id="form-filtros">
+  <div><label for="f-periodo">Período</label>
+    <select id="f-periodo" name="periodo">{% for v, n in periodos %}<option value="{{ v }}" {% if filtro.periodo == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+  <div data-periodo="dia"><label for="f-dia">Día</label><input type="date" id="f-dia" name="dia" value="{{ filtro.valores.dia }}"></div>
+  <div data-periodo="semana"><label for="f-semana">Semana</label><input type="week" id="f-semana" name="semana" value="{{ filtro.valores.semana }}"></div>
+  <div data-periodo="mes_elegido"><label for="f-mes">Mes</label><input type="month" id="f-mes" name="mes" value="{{ filtro.valores.mes }}"></div>
+  <div data-periodo="rango"><label for="f-desde">Desde</label><input type="date" id="f-desde" name="desde" value="{{ filtro.valores.desde }}"></div>
+  <div data-periodo="rango"><label for="f-hasta">Hasta</label><input type="date" id="f-hasta" name="hasta" value="{{ filtro.valores.hasta }}"></div>
+  <div><label for="f-estado">Estado</label>
+    <select id="f-estado" name="estado">{% for v, n in estados_pago %}<option value="{{ v }}" {% if filtro.estado == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+  <div><label for="f-origen">Origen</label>
+    <select id="f-origen" name="origen">{% for v, n in origenes %}<option value="{{ v }}" {% if filtro.origen == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+  <div><label for="f-q">Emprendimiento</label><input id="f-q" name="q" value="{{ filtro.texto }}" placeholder="Buscar por nombre"></div>
+  <div class="botones-filtro">
+    <button class="boton" type="submit">Filtrar</button>
+    <a class="boton secundario" href="{% url 'membresias:exportar_excel' %}?{{ consulta }}" id="exportar">Exportar a Excel</a>
+  </div>
+</form>
+<p class="nota"><strong>{{ filtro.descripcion }}</strong></p>
+
+<div class="kpis kpis-filtro">
+  <div class="kpi"><div class="valor">{{ resumen.total_aprobado|clp }}</div><div class="rotulo">Total aprobado en el período</div></div>
+  <div class="kpi"><div class="valor">{{ resumen.cantidad_aprobada }}</div><div class="rotulo">Pagos aprobados</div></div>
+  <div class="kpi"><div class="valor">{{ resumen.promedio|clp }}</div><div class="rotulo">Pago promedio</div></div>
+</div>
+{% if resumen.por_plan %}
+<ul class="resumen-estados">{% for plan, datos in resumen.por_plan %}<li><span class="etiqueta">{{ plan }}</span><strong>{{ datos.1|clp }}</strong> <span class="nota">({{ datos.0 }} pago{{ datos.0|pluralize }})</span></li>{% endfor %}</ul>
+{% endif %}
+
+<div class="tabla-contenedor">
+<table class="tabla tabla-pagos">
+  <thead><tr><th>Fecha</th><th>Origen</th><th>Emprendimiento</th><th>Plan</th><th>Tipo</th><th>Período pagado</th><th>Medio</th><th>Monto</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr><td class="nw">{{ f.fecha|date:"d-m-Y" }}</td><td>{{ f.origen }}</td><td>{{ f.emprendimiento }}</td><td>{{ f.plan }}</td><td>{{ f.tipo }}</td><td>{{ f.periodo }}</td><td>{{ f.medio }}</td><td class="nw"><strong>{{ f.monto|clp }}</strong></td>
+      <td><span class="etiqueta {% if f.estado == 'Aprobado' %}estado-aprobado{% elif f.estado == 'Rechazado' %}estado-rechazado{% else %}estado-pendiente-pago{% endif %}">{{ f.estado }}</span></td></tr>
+  {% empty %}<tr><td colspan="9">No hay pagos con este filtro.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% if total_filas > 300 %}<p class="nota">Se muestran los 300 más recientes de {{ total_filas }}. El Excel incluye todos.</p>{% endif %}
+<script>
+  (function () {
+    var periodo = document.getElementById('f-periodo');
+    function mostrar() {
+      document.querySelectorAll('[data-periodo]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-periodo') !== periodo.value;
+      });
+    }
+    periodo.addEventListener('change', mostrar);
+    mostrar();
+  })();
+</script>
+{% endblock %}

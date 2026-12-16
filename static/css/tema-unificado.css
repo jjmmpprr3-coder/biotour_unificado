@@ -1,0 +1,47 @@
+/* =====================================================================
+   BioTour unificado · Tema visual del módulo de Reservas aplicado al portal.
+   Solo cambia colores y tipografías (no toca la estructura de las páginas).
+   Paleta: frontend/src/styles/variables.css (colores del Instagram @biotourchile.cl).
+   ===================================================================== */
+/* Oswald para los títulos (licencia SIL OFL 1.1, ver fonts/OFL-Oswald.txt) */
+@font-face { font-family: 'Oswald'; font-style: normal; font-display: swap; font-weight: 500;
+  src: url('../fonts/oswald-latin-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Oswald'; font-style: normal; font-display: swap; font-weight: 500;
+  src: url('../fonts/oswald-latin-ext-500.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bosque: #5c6309;        /* --bt-verde-bosque: menú y botones secundarios */
+  --bosque2: #474c07;
+  --oscuro: #2f4519;        /* --bt-terracota: títulos y pie */
+  --nativo: #818a0a;        /* --bt-verde-marca */
+  --pastizal: #b5ba6a;      /* --bt-verde-pastizal */
+  --naranjo: #f7d75a;       /* --bt-naranjo-amanecer: acción principal (texto oscuro) */
+  --naranjo2: #efca3c;
+  --crema: #faf8e6;         /* --bt-luz-amanecer */
+  --fondo-claro: #faf8e6;
+  --linea: #e3e3c4;
+  --turquesa: #5c6309;      /* enlaces */
+  --exito: #2e7d32;
+  --titulos: 'Oswald', 'Arial Narrow', sans-serif;
+}
+
+body { color: #2b2b2b; }
+h1, h2, h3, h4 { font-family: var(--titulos); font-weight: 500; letter-spacing: .02em; color: var(--oscuro); }
+.boton { background: var(--naranjo); color: #1f1f1f; min-height: 44px; }
+.boton:hover { background: var(--naranjo2); box-shadow: 0 8px 18px rgba(0, 0, 0, .12); }
+.boton.secundario, .boton.secundario:hover { color: #fff; }
+.boton.peligro { color: #9a2f16; border-color: #c9843f; }
+.menu a:hover, .menu .enlace:hover { border-bottom-color: var(--naranjo); }
+:focus-visible { outline-color: var(--oscuro); }
+.barra :focus-visible, .pie :focus-visible, .panel-menu :focus-visible { outline-color: var(--naranjo); }
+.pie a:hover { color: var(--naranjo); }
+.panel-menu h2 { color: #fff; }
+.tabla th { background: var(--bosque); }
+
+/* Texto que antes usaba el naranjo: con el amarillo de la nueva paleta se usa un dorado oscuro legible. */
+.calificacion, .etiqueta.calificacion { color: #6b4e00 !important; background: #fff1bf; }
+.estrellas { color: #b8860b !important; }
+.limpiar-filtros { color: var(--bosque) !important; }
+.fecha { color: #6b4e00 !important; }
